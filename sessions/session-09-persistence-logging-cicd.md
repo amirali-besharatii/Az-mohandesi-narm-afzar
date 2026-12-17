@@ -14,7 +14,7 @@
 
 ## اجرای نمونه
 ```bash
-python -m fire_monitor.demo
+PYTHONPATH=src python -m fire_monitor.demo
 ```
 
 ## CI با GitHub Actions
