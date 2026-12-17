@@ -11,4 +11,4 @@ class JsonlEventRepository:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         record = {"source_id": result.source_id, "status": result.status.value, "summary": result.summary}
         with self.path.open("a", encoding="utf-8") as stream:
-            stream.write(json.dumps(record, ensure_ascii=False) + "\\n")
+            stream.write(json.dumps(record, ensure_ascii=False) + "\n")
