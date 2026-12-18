@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>سامانه مدیریت پارکینگ</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#151f31;--line:#2b3a52;--accent:#60a5fa;--green:#34d399;--red:#fb7185;--muted:#a8b5c8}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% 0,#1d3554 0,transparent 35%),var(--bg);color:#f4f7fb;font-family:Tahoma,Arial,sans-serif;padding:24px}
+    main{max-width:980px;margin:auto}
+    a{color:#93c5fd;text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+    h1{font-size:clamp(25px,5vw,36px);margin:0}
+    .sub{color:var(--muted);line-height:1.9;margin:8px 0 0}
+    .back{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:9px 13px}
+    .rates{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .rate,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+    .rate span{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
+    .rate strong{font-size:20px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    h2{font-size:19px;margin:0 0 14px}
+    label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+    input{width:100%;background:#0d1728;color:#fff;border:1px solid #3a4b64;border-radius:10px;padding:12px;font:inherit}
+    button{border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:bold;cursor:pointer;margin-top:14px}
+    .primary{background:var(--accent);color:#081426}
+    .message{min-height:26px;margin:12px 0 0;color:var(--green);font-size:14px;line-height:1.7}
+    .error{color:var(--red)}
+    .table-wrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;min-width:540px}
+    th,td{text-align:right;padding:12px 10px;border-bottom:1px solid var(--line);font-size:14px}
+    th{color:var(--muted);font-weight:normal}
+    .empty{text-align:center;color:var(--muted);padding:24px}
+    .receipt{margin-top:14px;background:#0d1728;border:1px dashed #49617e;border-radius:12px;padding:14px;line-height:2}
+    .note{color:var(--muted);font-size:12px;line-height:1.9;margin-top:18px}
+    @media(max-width:700px){body{padding:16px}.rates{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>سامانه مدیریت پارکینگ</h1>
+      <p class="sub">ثبت ورود و خروج خودروها، مشاهدهٔ خودروهای حاضر و محاسبهٔ خودکار هزینه.</p>
+    </div>
+    <a class="back" href="../../">بازگشت به صفحهٔ پروژه‌ها</a>
+  </header>
+  <section class="rates" aria-label="تعرفه‌ها">
+    <div class="rate"><span>ورودی ثابت</span><strong>۱۰٬۰۰۰ تومان</strong></div>
+    <div class="rate"><span>هر ساعت کامل</span><strong>۲۰٬۰۰۰ تومان</strong></div>
+    <div class="rate"><span>تخفیف توقف ۸ ساعت یا بیشتر</span><strong>۲۰٪</strong></div>
+  </section>
+  <section class="grid">
+    <form class="panel" id="entry-form">
+      <h2>ثبت ورود خودرو</h2>
+      <label for="entry-name">نام یا مدل خودرو</label>
+      <input id="entry-name" maxlength="60" placeholder="مثلاً پراید" required>
+      <label for="entry-time">ساعت ورود</label>
+      <input id="entry-time" type="time" required>
+      <button class="primary" type="submit">ثبت ورود</button>
+      <p class="message" id="entry-message" role="status"></p>
+    </form>
+    <form class="panel" id="exit-form">
+      <h2>ثبت خروج و محاسبهٔ هزینه</h2>
+      <label for="exit-name">نام یا مدل خودرو</label>
+      <input id="exit-name" maxlength="60" placeholder="نام ثبت‌شده هنگام ورود" required>
+      <label for="exit-entry">ساعت ورود ثبت‌شده</label>
+      <input id="exit-entry" type="time" required>
+      <label for="exit-time">ساعت خروج</label>
+      <input id="exit-time" type="time" required>
+      <button class="primary" type="submit">محاسبه و ثبت خروج</button>
+      <p class="message" id="exit-message" role="status"></p>
+      <div id="receipt" class="receipt" hidden></div>
+    </form>
+  </section>
+  <section class="panel" style="margin-top:14px">
+    <h2>خودروهای حاضر در پارکینگ <span id="active-count">(۰)</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>شماره رسید</th><th>خودرو</th><th>ساعت ورود</th><th>وضعیت</th></tr></thead>
+        <tbody id="active-list"><tr><td class="empty" colspan="4">هنوز خودرویی ثبت نشده است.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <p class="note">این نسخهٔ نمایشی در مرورگر اجرا می‌شود و اطلاعات را فقط تا زمان باز بودن همین صفحه در حافظه نگه می‌دارد؛ با بارگذاری دوبارهٔ صفحه، فهرست پاک می‌شود. در نسخهٔ پایتون نیز اطلاعات در حافظهٔ برنامه نگهداری می‌شوند.</p>
+</main>
+<script>
+(() => {
+  "use strict";
+  const ENTRY_FEE = 10000;
+  const HOURLY_FEE = 20000;
+  const records = [];
+  let nextId = 1;
+  const $ = id => document.getElementById(id);
+  const number = value => new Intl.NumberFormat("fa-IR").format(value);
+  const money = value => number(value) + " تومان";
+  const toMinutes = value => {
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) throw new Error("ساعت را معتبر وارد کنید.");
+    const [hours, minutes] = value.split(":").map(Number);
+    return hours * 60 + minutes;
+  };
+  const duration = (entry, exit) => {
+    let minutes = toMinutes(exit) - toMinutes(entry);
+    if (minutes < 0) minutes += 24 * 60;
+    return minutes;
+  };
+  const showMessage = (id, message, error=false) => {
+    $(id).textContent = message;
+    $(id).classList.toggle("error", error);
+  };
+  function render() {
+    const active = records.filter(record => record.active);
+    $("active-count").textContent = "(" + number(active.length) + ")";
+    $("active-list").innerHTML = "";
+    if (!active.length) {
+      $("active-list").innerHTML = '<tr><td class="empty" colspan="4">هنوز خودرویی در پارکینگ نیست.</td></tr>';
+      return;
+    }
+    active.forEach(record => {
+      const row = document.createElement("tr");
+      [number(record.id), record.name, record.entry, "حاضر"].forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      $("active-list").appendChild(row);
+    });
+  }
+  $("entry-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const name = $("entry-name").value.trim();
+    const entry = $("entry-time").value;
+    if (!name || !entry) return showMessage("entry-message", "نام خودرو و ساعت ورود را وارد کنید.", true);
+    try { toMinutes(entry); } catch (error) { return showMessage("entry-message", error.message, true); }
+    const record = {id:nextId++, name, entry, active:true};
+    records.push(record);
+    showMessage("entry-message", "ورود ثبت شد. شماره رسید: " + number(record.id));
+    $("entry-form").reset();
+    render();
+  });
+  $("exit-form").addEventListener("submit", event => {
+    event.preventDefault();
+    $("receipt").hidden = true;
+    const name = $("exit-name").value.trim();
+    const entry = $("exit-entry").value;
+    const exit = $("exit-time").value;
+    const matches = records.filter(record => record.active && record.name.toLocaleLowerCase("fa") === name.toLocaleLowerCase("fa") && record.entry === entry);
+    if (matches.length !== 1) return showMessage("exit-message", matches.length ? "چند رکورد مشابه وجود دارد؛ مشخصات ورود را دقیق‌تر کنید." : "رکورد فعال متناظر پیدا نشد.", true);
+    let minutes;
+    try { minutes = duration(entry, exit); } catch (error) { return showMessage("exit-message", error.message, true); }
+    const hours = Math.floor(minutes / 60);
+    const subtotal = ENTRY_FEE + hours * HOURLY_FEE;
+    const discount = minutes >= 480 ? Math.round(subtotal * .20) : 0;
+    const total = subtotal - discount;
+    matches[0].active = false;
+    matches[0].exit = exit;
+    showMessage("exit-message", "خروج با موفقیت ثبت شد.");
+    $("receipt").innerHTML = [
+      "شماره رسید: " + number(matches[0].id),
+      "مدت توقف: " + number(minutes) + " دقیقه",
+      "ساعت‌های کامل قابل محاسبه: " + number(hours),
+      "مبلغ قبل از تخفیف: " + money(subtotal),
+      "تخفیف: " + money(discount),
+      "<strong>مبلغ نهایی: " + money(total) + "</strong>"
+    ].join("<br>");
+    $("receipt").hidden = false;
+    $("exit-form").reset();
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
