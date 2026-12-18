@@ -3,10 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=games/snake/">
-  <title>بازی مار (Snake)</title>
+  <meta name="theme-color" content="#101827">
+  <title>پروژه‌های آزمایشگاه مهندسی نرم‌افزار</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d1522;--panel:#172337;--line:#30445f;--muted:#a9b8cb}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#243b59 0,#0d1522 55%);color:#f4f7fb;font-family:Tahoma,Arial,sans-serif;padding:28px;display:grid;place-items:center}
+    main{width:min(100%,850px)}
+    header{text-align:center;margin-bottom:28px}
+    h1{font-size:clamp(26px,5vw,38px);margin:0 0 12px}
+    header p{color:var(--muted);line-height:1.9;margin:0}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .card{display:flex;flex-direction:column;min-height:245px;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+    .card:hover{transform:translateY(-3px);border-color:#7da9d8}
+    .icon{font-size:36px;margin-bottom:14px}
+    h2{font-size:22px;margin:0 0 10px}
+    .card p{color:var(--muted);line-height:1.9;margin:0 0 20px}
+    .open{margin-top:auto;color:#93c5fd;font-weight:bold}
+    footer{text-align:center;color:#8395ad;font-size:12px;margin-top:24px}
+    @media(max-width:620px){body{padding:18px}.cards{grid-template-columns:1fr}.card{min-height:210px}}
+    @media(prefers-reduced-motion:reduce){.card{transition:none}}
+  </style>
 </head>
 <body>
-  <p>در حال باز کردن بازی مار (Snake)… اگر منتقل نشدید، <a href="games/snake/">اینجا را انتخاب کنید</a>.</p>
+<main>
+  <header>
+    <h1>پروژه‌های آزمایشگاه مهندسی نرم‌افزار</h1>
+    <p>برای ورود به هر پروژه، کارت مربوط به آن را انتخاب کن.</p>
+  </header>
+  <section class="cards" aria-label="فهرست پروژه‌ها">
+    <a class="card" href="games/snake/">
+      <span class="icon" aria-hidden="true">🐍</span>
+      <h2>بازی مار (Snake)</h2>
+      <p>بازی مرورگری با کنترل کیبورد و گوشی، نمایش امتیاز و ثبت بهترین رکورد.</p>
+      <span class="open">ورود به بازی ←</span>
+    </a>
+    <a class="card" href="projects/parking/">
+      <span class="icon" aria-hidden="true">🅿️</span>
+      <h2>سامانه مدیریت پارکینگ</h2>
+      <p>ثبت ورود و خروج خودرو، مشاهده خودروهای حاضر و محاسبهٔ هزینهٔ توقف.</p>
+      <span class="open">ورود به سامانه ←</span>
+    </a>
+  </section>
+  <footer><a href="https://github.com/amirali-besharatii/Az-mohandesi-narm-afzar" style="color:inherit">مخزن آزمایشگاه مهندسی نرم‌افزار در GitHub</a></footer>
+</main>
 </body>
 </html>
