@@ -8,12 +8,11 @@
 > - [آزمایشگاه مهندسی نرم‌افزار](https://github.com/amirali-besharatii/Az-mohandesi-narm-afzar)
 > - [سیستم‌های نهفته و بیدرنگ](https://github.com/amirali-besharatii/EmbeddedsystemEhteragh)
 
-## بازی مار نوکیا
+## بازی مار (Snake)
 
-برای سرگرمی، یک نسخهٔ مرورگری از بازی کلاسیک مار نیز در این مخزن قرار دارد:
+برای سرگرمی، یک بازی مرورگری تعاملی در این مخزن قرار دارد:
 
-- [شروع بازی مار](games/snake/index.html)
-- [اجرای آنلاین بازی](https://amirali-besharatii.github.io/Az-mohandesi-narm-afzar/games/snake/)
+- [اجرای بازی مار (Snake)](https://amirali-besharatii.github.io/Az-mohandesi-narm-afzar/games/snake/)
 
 مار سبز است و غذا به رنگ قرمز نمایش داده می‌شود. بازی با صفحه‌کلید و کنترل لمسی گوشی قابل انجام است. هر غذا ۱۰ امتیاز دارد و بهترین امتیاز در حافظهٔ مرورگر همان دستگاه ذخیره می‌شود؛ این رکورد بین مرورگرها یا بازیکنان مختلف به‌صورت مشترک همگام‌سازی نمی‌شود.
 
