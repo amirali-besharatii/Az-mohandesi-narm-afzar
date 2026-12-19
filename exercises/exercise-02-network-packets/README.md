@@ -21,7 +21,7 @@
 از ریشهٔ مخزن:
 
 ```bash
-python -m pip install -r exercises/exercise-02-network-packets/requirements.txt
+python -m pip install -r src/requirements.txt
 ```
 
 یا از پوشهٔ تمرین:
@@ -36,7 +36,7 @@ python -m pip install -r requirements.txt
 از ریشهٔ مخزن:
 
 ```bash
-python exercises/exercise-02-network-packets/main.py
+python src/network_packets.py
 ```
 
 یا از پوشهٔ تمرین:
