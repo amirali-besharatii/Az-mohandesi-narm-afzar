@@ -1,79 +1,28 @@
-# تمرین ۲: نمایش بسته‌های شبکه
+# Exercise 2: Network packet display
 
-## معرفی
+## What it does
+The program lists network interfaces, lets the user select one, and displays metadata for 100 packets observed on that interface. Each displayed record includes source/destination addresses, protocol, TCP/UDP ports when present, and packet size.
 
-این برنامه با Python و کتابخانهٔ Scapy کارت‌های شبکهٔ قابل مشاهده را فهرست می‌کند، امکان انتخاب یک رابط شبکه را می‌دهد و فرادادهٔ ۱۰۰ بستهٔ مشاهده‌شده روی آن رابط را در ترمینال نمایش می‌دهد.
+Only metadata is displayed; packet payloads are not printed or saved. Capture only on systems and networks you are authorized to inspect.
 
-اطلاعات هر بسته شامل آدرس مبدأ و مقصد، پروتکل، پورت‌های مبدأ و مقصد در صورت وجود و اندازهٔ بسته بر حسب بایت است. برنامه محتوای بسته‌ها را چاپ یا در فایل ذخیره نمی‌کند.
+## Requirements
+- Python 3.10 or newer
+- Scapy: install with the command below
+- Npcap on Windows, or libpcap and suitable capture permissions on Linux/macOS
 
-> **محدودیت استفاده:** برنامه را فقط روی دستگاه و شبکه‌ای اجرا کنید که مالک آن هستید یا اجازهٔ صریح بررسی آن را دارید. مشاهدهٔ بسته‌ها ممکن است به دسترسی مدیریتی سیستم‌عامل نیاز داشته باشد.
-
-## پیش‌نیازها
-
-- Python نسخهٔ ۳.۱۰ یا جدیدتر
-- Scapy (از طریق فایل requirements نصب می‌شود)
-- Windows: نصب Npcap
-- Linux: نصب کتابخانهٔ libpcap و مجوز مناسب برای capture
-- macOS: نصب libpcap (معمولاً از طریق ابزارهای سیستم) و مجوز مناسب
-
-## نصب
-
-از ریشهٔ مخزن:
+## Install and run
+Run these commands from the repository root:
 
 ```bash
 python -m pip install -r src/requirements.txt
-```
-
-یا از پوشهٔ تمرین:
-
-```bash
-cd exercises/exercise-02-network-packets
-python -m pip install -r requirements.txt
-```
-
-## اجرا
-
-از ریشهٔ مخزن:
-
-```bash
 python src/network_packets.py
 ```
 
-یا از پوشهٔ تمرین:
+The program lists available interfaces. Enter the number of the desired interface; enter 0 to exit. It then waits until 100 packets have been observed and prints each packet's metadata.
 
+## Tests
 ```bash
-python main.py
+PYTHONPATH=src python -m unittest discover -s tests -p 'test_exercise_02.py' -v
 ```
 
-برنامه شماره و نام رابط‌های شبکه را نشان می‌دهد. شمارهٔ رابط موردنظر را وارد کنید. با وارد کردن صفر می‌توانید خارج شوید. پس از انتخاب رابط، برنامه تا مشاهدهٔ ۱۰۰ بسته صبر می‌کند و اطلاعات هر بسته را همان لحظه نمایش می‌دهد.
-
-## نمونهٔ خروجی
-
-```text
-=== نمایش بسته‌های شبکه | تمرین ۲ ===
-کارت‌های شبکهٔ شناسایی‌شده:
-1. Wi-Fi
-2. Ethernet
-شمارهٔ کارت شبکه را انتخاب کنید: 1
-
-بستهٔ 001 | مبدأ: 192.0.2.10 | مقصد: 192.0.2.20 | پروتکل: TCP | پورت مبدأ: 51520 | پورت مقصد: 443 | اندازه: 74 بایت
-بستهٔ 002 | مبدأ: 192.0.2.20 | مقصد: 192.0.2.10 | پروتکل: UDP | پورت مبدأ: 53 | پورت مقصد: 51520 | اندازه: 90 بایت
-```
-
-آدرس‌های بالا صرفاً نمونهٔ مستندات هستند و خروجی واقعی به ترافیک شبکه بستگی دارد.
-
-## منطق برنامه
-
-1. تابع `list_interfaces` نام رابط‌های قابل مشاهده توسط Scapy را دریافت می‌کند.
-2. تابع `choose_interface` انتخاب کاربر را اعتبارسنجی می‌کند.
-3. تابع `capture_packets` با `sniff` تعداد ۱۰۰ بسته را از رابط انتخاب‌شده دریافت می‌کند.
-4. تابع `packet_to_info` لایه‌های IP، IPv6، TCP، UDP، ICMP و ARP را بررسی می‌کند و اطلاعات لازم را استخراج می‌کند.
-5. تابع `print_packet` فقط فرادادهٔ بسته را چاپ می‌کند. اندازه با `len(packet)` محاسبه می‌شود.
-
-## نکات فنی و محدودیت‌ها
-
-- این برنامه بسته‌های مشاهده‌شده روی رابط انتخابی را نمایش می‌دهد؛ بسته به سیستم‌عامل، درایور و نوع رابط، همهٔ ترافیک شبکه الزاماً قابل مشاهده نیست.
-- برای TCP و UDP شمارهٔ پورت نمایش داده می‌شود؛ پروتکل‌هایی مانند ICMP پورت ندارند.
-- مقدار اندازه، طول بسته‌ای است که Scapy دریافت کرده است.
-- اجرای برنامه ممکن است به دسترسی Administrator در Windows یا مجوزهای capture در Linux/macOS نیاز داشته باشد.
-- اگر هیچ ترافیکی روی رابط انتخاب‌شده نباشد، برنامه تا دریافت بسته‌ها منتظر می‌ماند. با Ctrl+C می‌توان آن را متوقف کرد.
+Packet visibility depends on the operating system, driver, permissions, and interface traffic. ICMP has no port numbers; TCP and UDP port numbers are displayed when available.
