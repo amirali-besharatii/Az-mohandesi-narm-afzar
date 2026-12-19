@@ -13,7 +13,9 @@
 ### بازی مار (Snake)
 یک بازی مرورگری با کنترل صفحه‌کلید و لمسی، نمایش امتیاز و ذخیرهٔ بهترین رکورد در حافظهٔ همان مرورگر.
 
-- [اجرای بازی مار (Snake)](https://amirali-besharatii.github.io/Az-mohandesi-narm-afzar/games/snake/)
+- [صفحهٔ تمرین مار در ترمینال](exercises/exercise-03-snake-terminal/)
+- [سورس کد پایتون](exercises/exercise-03-snake-terminal/main.py)
+- اجرای بازی: `python exercises/exercise-03-snake-terminal/main.py`
 
 ### سامانه مدیریت پارکینگ
 برنامهٔ آموزشی ثبت ورود و خروج خودروها، اختصاص شماره رسید، نمایش خودروهای حاضر و محاسبهٔ هزینه بر اساس مدت توقف.
@@ -56,6 +58,20 @@ python exercises/exercise-02-network-packets/main.py
 
 برای دریافت بسته‌ها ممکن است دسترسی مناسب سیستم‌عامل و نصب Npcap (در Windows) یا libpcap (در Linux/macOS) لازم باشد. برنامه فقط فراداده را نمایش می‌دهد و محتوای بسته‌ها را چاپ یا ذخیره نمی‌کند. فقط در شبکه‌هایی اجرا شود که مجوز بررسی آن‌ها وجود دارد.
 
+### تمرین ۳: بازی مار در ترمینال
+
+بازی تعاملی ترمینالی با حرکت مار، خوردن غذا، افزایش طول و امتیاز، تشخیص برخورد و شروع مجدد.
+
+- [صفحهٔ تمرین ۳](exercises/exercise-03-snake-terminal/)
+- [سورس کد پایتون](exercises/exercise-03-snake-terminal/main.py)
+- [راهنمای اجرا](exercises/exercise-03-snake-terminal/README.md)
+
+اجرا از ریشهٔ مخزن:
+
+```bash
+python exercises/exercise-03-snake-terminal/main.py
+```
+
 ## محدوده و ایمنی
 پروژه‌های این مخزن آموزشی هستند. نمونه‌کدهای سامانهٔ حریق در سطح تحلیل، طراحی و شبیه‌سازی با داده‌های ساختگی باقی می‌مانند و فرمانی به تجهیزات واقعی ارسال نمی‌کنند.
 
@@ -78,7 +94,7 @@ python exercises/exercise-02-network-packets/main.py
 .
 ├── README.md
 ├── docs/
-├── games/snake/
+├── exercises/\n│   ├── exercise-01-array-processing/\n│   ├── exercise-02-network-packets/\n│   └── exercise-03-snake-terminal/\n├── games/snake/
 ├── projects/parking/
 ├── sessions/
 ├── src/
