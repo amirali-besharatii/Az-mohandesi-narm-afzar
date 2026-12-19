@@ -17,7 +17,7 @@ Python 3.10 یا جدیدتر. کتابخانهٔ خارجی لازم نیست.
 از ریشهٔ مخزن اجرا کنید:
 
 ```bash
-python exercises/exercise-03-snake-terminal/main.py
+python src/snake.py
 ```
 
 برنامه باید در یک ترمینال تعاملی اجرا شود؛ اجرای آن در پنجرهٔ خروجی غیرتعاملی بعضی محیط‌های برنامه‌نویسی پشتیبانی نمی‌شود. در Windows از Windows Terminal یا ترمینال VS Code استفاده کنید.
