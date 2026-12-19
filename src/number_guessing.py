@@ -26,7 +26,7 @@ def play_round(input_fn=input, print_fn=print, randint_fn=random.randint):
     """Play one round; return True if the player guessed correctly."""
     print_fn("\nSath-e doshvary ra entekhab kon:")
     for key, (label, low, high, attempts) in DIFFICULTIES.items():
-        print_fn(f"{key}) {label} — adadی bین {low} ta {high}، {attempts} forsat")
+        print_fn(f"{key}) {label} — adad beyn {low} ta {high} | {attempts} forsat")
     while True:
         choice = input_fn("Entekhab (1, 2 ya 3): ").strip()
         if choice in DIFFICULTIES:
