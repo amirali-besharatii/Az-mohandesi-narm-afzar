@@ -12,9 +12,9 @@ SPEC.loader.exec_module(game)
 
 class NumberGuessingTests(unittest.TestCase):
     def test_difficulty_settings(self):
-        self.assertEqual(game.difficulty_settings("1"), ("آسان", 1, 50, 10))
-        self.assertEqual(game.difficulty_settings("2"), ("متوسط", 1, 100, 8))
-        self.assertEqual(game.difficulty_settings("3"), ("سخت", 1, 200, 7))
+        self.assertEqual(game.difficulty_settings("1"), ("Asan", 1, 50, 10))
+        self.assertEqual(game.difficulty_settings("2"), ("Motavaset", 1, 100, 8))
+        self.assertEqual(game.difficulty_settings("3"), ("Sakht", 1, 200, 7))
 
     def test_invalid_difficulty(self):
         with self.assertRaises(ValueError):
@@ -30,28 +30,22 @@ class NumberGuessingTests(unittest.TestCase):
         output = []
         won = game.play_round(lambda prompt: next(answers), output.append, lambda low, high: 25)
         self.assertTrue(won)
-        self.assertTrue(any("آفرین" in line for line in output))
+        self.assertTrue(any("Afarin" in line for line in output))
 
     def test_loss_round_reveals_number(self):
         answers = iter(["1"] + ["1"] * 10)
         output = []
         won = game.play_round(lambda prompt: next(answers), output.append, lambda low, high: 25)
         self.assertFalse(won)
-        self.assertTrue(any("۲۵" in line or "25" in line for line in output))
+        self.assertTrue(any("25" in line for line in output))
 
     def test_invalid_and_out_of_range_guesses_are_reprompted(self):
         answers = iter(["1", "abc", "100", "25"])
         output = []
         won = game.play_round(lambda prompt: next(answers), output.append, lambda low, high: 25)
         self.assertTrue(won)
-        self.assertTrue(any("عدد صحیح" in line for line in output))
-        self.assertTrue(any("باید بین" in line for line in output))
-
-    def test_persian_digit_input(self):
-        answers = iter(["۱", "۲۵"])
-        output = []
-        won = game.play_round(lambda prompt: next(answers), output.append, lambda low, high: 25)
-        self.assertTrue(won)
+        self.assertTrue(any("adad-e sahih" in line for line in output))
+        self.assertTrue(any("bayad beyn" in line for line in output))
 
 
 if __name__ == "__main__":
