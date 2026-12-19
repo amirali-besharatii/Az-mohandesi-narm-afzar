@@ -7,9 +7,8 @@ from pathlib import Path
 
 MODULE_PATH = (
     Path(__file__).resolve().parents[1]
-    / "exercises"
-    / "exercise-02-network-packets"
-    / "main.py"
+    / "src"
+    / "network_packets.py"
 )
 SPEC = importlib.util.spec_from_file_location("exercise_02", MODULE_PATH)
 assert SPEC is not None and SPEC.loader is not None
