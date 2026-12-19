@@ -1,75 +1,21 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>پروژه‌های آزمایشگاه مهندسی نرم‌افزار</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0d1522;--panel:#172337;--line:#30445f;--muted:#a9b8cb}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#243b59 0,#0d1522 55%);color:#f4f7fb;font-family:Tahoma,Arial,sans-serif;padding:28px;display:grid;place-items:center}
-    main{width:min(100%,850px)}
-    header{text-align:center;margin-bottom:28px}
-    h1{font-size:clamp(26px,5vw,38px);margin:0 0 12px}
-    header p{color:var(--muted);line-height:1.9;margin:0}
-    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-    .card{display:flex;flex-direction:column;min-height:245px;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
-    .card:hover{transform:translateY(-3px);border-color:#7da9d8}
-    .icon{font-size:36px;margin-bottom:14px}
-    h2{font-size:22px;margin:0 0 10px}
-    .card p{color:var(--muted);line-height:1.9;margin:0 0 20px}
-    .open{margin-top:auto;color:#93c5fd;font-weight:bold}
-    footer{text-align:center;color:#8395ad;font-size:12px;margin-top:24px}
-    @media(max-width:620px){body{padding:18px}.cards{grid-template-columns:1fr}.card{min-height:210px}}
-    @media(prefers-reduced-motion:reduce){.card{transition:none}}
-  </style>
-</head>
-<body>
-<main>
-  <header>
-    <h1>پروژه‌های آزمایشگاه مهندسی نرم‌افزار</h1>
-    <p>برای ورود به هر پروژه، کارت مربوط به آن را انتخاب کن.</p>
-  </header>
-  <section class="cards" aria-label="فهرست پروژه‌ها">
-    <a class="card" href="exercises/exercise-03-snake-terminal/">
-      <span class="icon" aria-hidden="true">🐍</span>
-      <h2>بازی مار (Snake)</h2>
-      <p>بازی تعاملی ترمینالی با حرکت مار، خوردن غذا، امتیاز و شروع مجدد.</p>
-      <span class="open">مشاهدهٔ تمرین و راهنما ←</span>
-    </a>
-    <a class="card" href="exercises/exercise-01-array-processing/">
-      <span class="icon" aria-hidden="true">🔢</span>
-      <h2>تمرین ۱: پردازش آرایه</h2>
-      <p>تولید آرایهٔ ۱۰۰ عضوی و محاسبهٔ میانگین سه عنصر متوالی با پنجره‌های هم‌پوشان.</p>
-      <span class="open">مشاهدهٔ تمرین و راهنما ←</span>
-    </a>
-    <a class="card" href="exercises/exercise-02-network-packets/">
-      <span class="icon" aria-hidden="true">📡</span>
-      <h2>تمرین ۲: نمایش بسته‌های شبکه</h2>
-      <p>انتخاب کارت شبکه و نمایش اطلاعات ۱۰۰ بسته با Python و Scapy.</p>
-      <span class="open">مشاهدهٔ تمرین و راهنما ←</span>
-    </a>
-    <a class="card" href="exercises/exercise-04-password-tool/">
-      <span class="icon" aria-hidden="true">🔐</span>
-      <h2>تمرین ۴: بررسی و تولید رمز عبور</h2>
-      <p>ارزیابی قدرت رمز و ساخت رمز تصادفی امن با Python.</p>
-      <span class="open">مشاهدهٔ تمرین و راهنما ←</span>
-    </a>
-    <a class="card" href="exercises/exercise-05-number-guessing/">
-      <span class="icon" aria-hidden="true">🎯</span>
-      <h2>تمرین ۵: بازی حدس عدد</h2>
-      <p>بازی با سه سطح دشواری، راهنمایی بیشتر یا کمتر و امکان شروع دوباره.</p>
-      <span class="open">مشاهدهٔ تمرین و راهنما ←</span>
-    </a>
-    <a class="card" href="projects/parking/">
-      <span class="icon" aria-hidden="true">🅿️</span>
-      <h2>تمرین ۶: سامانه مدیریت پارکینگ</h2>
-      <p>ثبت ورود و خروج با شماره پلاک و تاریخ/ساعت کامل، محاسبهٔ تعرفه و تخفیف.</p>
-      <span class="open">ورود به سامانه ←</span>
-    </a>
-  </section>
-  <footer><a href="https://github.com/amirali-besharatii/Az-mohandesi-narm-afzar" style="color:inherit">مخزن آزمایشگاه مهندسی نرم‌افزار در GitHub</a></footer>
-</main>
-</body>
-</html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101827"><title>تمرین‌های آزمایشگاه مهندسی نرم‌افزار</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1522;--panel:#172337;--line:#30445f;--muted:#a9b8cb}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#243b59 0,#0d1522 55%);color:#f4f7fb;font-family:Tahoma,Arial,sans-serif;padding:28px;display:grid;place-items:center}
+main{width:min(100%,850px)}header{text-align:center;margin-bottom:28px}h1{font-size:clamp(26px,5vw,38px);margin:0 0 12px}
+header p{color:var(--muted);line-height:1.9;margin:0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;min-height:210px;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;text-decoration:none;color:inherit}
+.icon{font-size:34px;margin-bottom:12px}h2{font-size:21px;margin:0 0 10px}.card p{color:var(--muted);line-height:1.9;margin:0 0 18px}.open{margin-top:auto;color:#93c5fd;font-weight:bold}
+footer{text-align:center;color:#8395ad;font-size:12px;margin-top:24px}@media(max-width:620px){body{padding:18px}.cards{grid-template-columns:1fr}}
+</style></head>
+<body><main><header><h1>تمرین‌های آزمایشگاه مهندسی نرم‌افزار</h1><p>هر شش برنامه از طریق ترمینال اجرا می‌شوند. برای جزئیات و دستور اجرا، تمرین موردنظر را انتخاب کنید.</p></header>
+<section class="cards">
+<a class="card" href="exercises/exercise-01-array-processing/"><span class="icon">🔢</span><h2>تمرین ۱: پردازش آرایه</h2><p>۱۰۰ عدد تصادفی و میانگین سه‌تایی‌های هم‌پوشان.</p><span class="open">راهنما و سورس ←</span></a>
+<a class="card" href="exercises/exercise-02-network-packets/"><span class="icon">📡</span><h2>تمرین ۲: بسته‌های شبکه</h2><p>انتخاب کارت شبکه و نمایش اطلاعات ۱۰۰ بسته.</p><span class="open">راهنما و سورس ←</span></a>
+<a class="card" href="exercises/exercise-03-snake-terminal/"><span class="icon">🐍</span><h2>تمرین ۳: بازی مار</h2><p>بازی تعاملی مار در محیط ترمینال.</p><span class="open">راهنما و سورس ←</span></a>
+<a class="card" href="exercises/exercise-04-password-tool/"><span class="icon">🔐</span><h2>تمرین ۴: رمز عبور</h2><p>بررسی معیارهای رمز و تولید رمز امن پیشنهادی.</p><span class="open">راهنما و سورس ←</span></a>
+<a class="card" href="exercises/exercise-05-number-guessing/"><span class="icon">🎯</span><h2>تمرین ۵: حدس عدد</h2><p>سه سطح سختی با بازه‌ها و فرصت‌های مشخص‌شده.</p><span class="open">راهنما و سورس ←</span></a>
+<a class="card" href="exercises/exercise-06-parking/"><span class="icon">🅿️</span><h2>تمرین ۶: پارکینگ</h2><p>ثبت ورود و خروج و محاسبهٔ هزینه در ترمینال.</p><span class="open">راهنما و سورس ←</span></a>
+</section><footer><a href="https://github.com/amirali-besharatii/Az-mohandesi-narm-afzar" style="color:inherit">مخزن GitHub</a></footer></main></body></html>
