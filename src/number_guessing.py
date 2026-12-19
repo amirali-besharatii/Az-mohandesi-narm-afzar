@@ -24,7 +24,7 @@ def evaluate_guess(secret, guess):
 
 def play_round(input_fn=input, print_fn=print, randint_fn=random.randint):
     """Play one round; return True if the player guessed correctly."""
-    print_fn("\\nChoose difficulty:")
+    print_fn("\nChoose difficulty:")
     for key, (label, low, high, attempts) in DIFFICULTIES.items():
         print_fn(f"{key}) {label}: numbers {low}-{high}, {attempts} attempts")
     while True:
