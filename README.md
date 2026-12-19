@@ -86,6 +86,20 @@ python exercises/exercise-03-snake-terminal/main.py
 python exercises/exercise-04-password-tool/main.py
 ```
 
+### تمرین ۵: بازی حدس عدد
+
+بازی ترمینالی با سه سطح دشواری، تعداد فرصت محدود، راهنمایی بیشتر/کمتر و امکان شروع دوباره.
+
+- [صفحهٔ تمرین ۵](exercises/exercise-05-number-guessing/)
+- [سورس کد پایتون](exercises/exercise-05-number-guessing/main.py)
+- [راهنمای اجرا](exercises/exercise-05-number-guessing/README.md)
+
+اجرا از ریشهٔ مخزن:
+
+```bash
+python exercises/exercise-05-number-guessing/main.py
+```
+
 ## محدوده و ایمنی
 پروژه‌های این مخزن آموزشی هستند. نمونه‌کدهای سامانهٔ حریق در سطح تحلیل، طراحی و شبیه‌سازی با داده‌های ساختگی باقی می‌مانند و فرمانی به تجهیزات واقعی ارسال نمی‌کنند.
 
@@ -108,7 +122,7 @@ python exercises/exercise-04-password-tool/main.py
 .
 ├── README.md
 ├── docs/
-├── exercises/\n│   ├── exercise-01-array-processing/\n│   ├── exercise-02-network-packets/\n│   ├── exercise-03-snake-terminal/\n│   └── exercise-04-password-tool/\n├── games/snake/
+├── exercises/\n│   ├── exercise-01-array-processing/\n│   ├── exercise-02-network-packets/\n│   ├── exercise-03-snake-terminal/\n│   ├── exercise-04-password-tool/\n│   └── exercise-05-number-guessing/\n├── games/snake/
 ├── projects/parking/
 ├── sessions/
 ├── src/
