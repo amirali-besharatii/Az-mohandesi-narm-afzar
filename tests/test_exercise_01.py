@@ -36,7 +36,7 @@ class SlidingAverageTests(unittest.TestCase):
         result = exercise.calculate_sliding_averages(values)
         self.assertEqual(len(result), 98)
         self.assertEqual(result[0], 1.0)
-        self.assertEqual(result[-1], 97.0)
+        self.assertEqual(result[-1], 98.0)
 
     def test_too_few_values_raise_error(self) -> None:
         with self.assertRaises(ValueError):
