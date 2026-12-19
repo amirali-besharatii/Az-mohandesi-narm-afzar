@@ -1,28 +1,28 @@
-# Exercise 2: Network packet display
+# تمرین ۲: نمایش بسته‌های شبکه
 
-## What it does
-The program lists network interfaces, lets the user select one, and displays metadata for 100 packets observed on that interface. Each displayed record includes source/destination addresses, protocol, TCP/UDP ports when present, and packet size.
+## عملکرد برنامه
+برنامه ابتدا رابط‌ها (کارت‌های) شبکهٔ موجود را شناسایی و فهرست می‌کند. کاربر یکی از آن‌ها را انتخاب می‌کند و سپس اطلاعات ۱۰۰ بستهٔ مشاهده‌شده روی رابط انتخاب‌شده نمایش داده می‌شود. اطلاعات هر بسته شامل آدرس مبدأ و مقصد، نوع پروتکل، شمارهٔ پورت‌های TCP یا UDP در صورت وجود و اندازهٔ بسته است.
 
-Only metadata is displayed; packet payloads are not printed or saved. Capture only on systems and networks you are authorized to inspect.
+برنامه فقط اطلاعات توصیفی بسته‌ها را نمایش می‌دهد و محتوای داخلی آن‌ها را چاپ یا ذخیره نمی‌کند. دریافت بسته‌ها را فقط روی سیستم‌ها و شبکه‌هایی انجام دهید که مجوز بررسی آن‌ها را دارید.
 
-## Requirements
-- Python 3.10 or newer
-- Scapy: install with the command below
-- Npcap on Windows, or libpcap and suitable capture permissions on Linux/macOS
+## پیش‌نیازها
+- Python نسخهٔ 3.10 یا جدیدتر
+- کتابخانهٔ Scapy که با دستور زیر نصب می‌شود
+- در ویندوز Npcap و در لینوکس یا macOS کتابخانهٔ libpcap و مجوزهای لازم برای دریافت بسته‌ها
 
-## Install and run
-Run these commands from the repository root:
+## نصب و اجرا
+دستورهای زیر را از مسیر اصلی مخزن اجرا کنید:
 
 ```bash
 python -m pip install -r src/requirements.txt
 python src/network_packets.py
 ```
 
-The program lists available interfaces. Enter the number of the desired interface; enter 0 to exit. It then waits until 100 packets have been observed and prints each packet's metadata.
+برنامه رابط‌های شبکهٔ موجود را نمایش می‌دهد. شمارهٔ رابط موردنظر را وارد کنید؛ برای خروج عدد ۰ را وارد کنید. سپس برنامه منتظر دریافت ۱۰۰ بسته می‌ماند و اطلاعات هر بسته را نمایش می‌دهد.
 
-## Tests
+## اجرای تست‌ها
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -p 'test_exercise_02.py' -v
 ```
 
-Packet visibility depends on the operating system, driver, permissions, and interface traffic. ICMP has no port numbers; TCP and UDP port numbers are displayed when available.
+قابلیت مشاهدهٔ بسته‌ها به سیستم‌عامل، درایور، سطح دسترسی و ترافیک رابط شبکه بستگی دارد. پروتکل ICMP شمارهٔ پورت ندارد؛ پورت‌های TCP و UDP در صورت وجود نمایش داده می‌شوند.
