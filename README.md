@@ -11,7 +11,7 @@
 ## پروژه‌های تعاملی
 
 ### بازی مار (Snake)
-یک بازی مرورگری با کنترل صفحه‌کلید و لمسی، نمایش امتیاز و ذخیرهٔ بهترین رکورد در حافظهٔ همان مرورگر.
+نسخهٔ تحویلی تمرین، بازی مار در محیط ترمینال با کنترل صفحه‌کلید، امتیاز و افزایش سرعت است.
 
 - [صفحهٔ تمرین مار در ترمینال](exercises/exercise-03-snake-terminal/)
 - [سورس کد پایتون](exercises/exercise-03-snake-terminal/main.py)
@@ -72,6 +72,20 @@ python exercises/exercise-02-network-packets/main.py
 python exercises/exercise-03-snake-terminal/main.py
 ```
 
+### تمرین ۴: بررسی و تولید رمز عبور
+
+بررسی قدرت رمز با معیارهای طول و تنوع نویسه‌ها، و تولید رمز تصادفی با ماژول امن `secrets`.
+
+- [صفحهٔ تمرین ۴](exercises/exercise-04-password-tool/)
+- [سورس کد پایتون](exercises/exercise-04-password-tool/main.py)
+- [راهنمای اجرا](exercises/exercise-04-password-tool/README.md)
+
+اجرا از ریشهٔ مخزن:
+
+```bash
+python exercises/exercise-04-password-tool/main.py
+```
+
 ## محدوده و ایمنی
 پروژه‌های این مخزن آموزشی هستند. نمونه‌کدهای سامانهٔ حریق در سطح تحلیل، طراحی و شبیه‌سازی با داده‌های ساختگی باقی می‌مانند و فرمانی به تجهیزات واقعی ارسال نمی‌کنند.
 
@@ -94,7 +108,7 @@ python exercises/exercise-03-snake-terminal/main.py
 .
 ├── README.md
 ├── docs/
-├── exercises/\n│   ├── exercise-01-array-processing/\n│   ├── exercise-02-network-packets/\n│   └── exercise-03-snake-terminal/\n├── games/snake/
+├── exercises/\n│   ├── exercise-01-array-processing/\n│   ├── exercise-02-network-packets/\n│   ├── exercise-03-snake-terminal/\n│   └── exercise-04-password-tool/\n├── games/snake/
 ├── projects/parking/
 ├── sessions/
 ├── src/
