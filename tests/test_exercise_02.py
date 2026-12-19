@@ -14,6 +14,9 @@ MODULE_PATH = (
 SPEC = importlib.util.spec_from_file_location("exercise_02", MODULE_PATH)
 assert SPEC is not None and SPEC.loader is not None
 exercise = importlib.util.module_from_spec(SPEC)
+# dataclasses expects dynamically loaded modules to be registered first.
+import sys
+sys.modules[SPEC.name] = exercise
 SPEC.loader.exec_module(exercise)
 
 
