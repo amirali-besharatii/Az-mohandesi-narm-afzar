@@ -3,7 +3,7 @@ import pathlib
 import sys
 import unittest
 
-MODULE_PATH = pathlib.Path(__file__).parents[1] / "exercises" / "exercise-05-number-guessing" / "main.py"
+MODULE_PATH = pathlib.Path(__file__).parents[1] / "src" / "number_guessing.py"
 SPEC = importlib.util.spec_from_file_location("exercise_05_number_guessing", MODULE_PATH)
 game = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = game
