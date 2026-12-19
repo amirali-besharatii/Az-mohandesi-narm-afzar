@@ -15,9 +15,9 @@ def parse_datetime(value: str) -> datetime:
     try:
         parsed = datetime.strptime(value.strip(), DATETIME_FORMAT)
     except (ValueError, AttributeError) as exc:
-        raise ValueError("تاریخ و ساعت باید به شکل YYYY-MM-DD HH:MM باشد؛ نمونه: 2026-12-19 09:30") from exc
+        raise ValueError("Tarikh va saat bayad be shekl-e YYYY-MM-DD HH:MM bashad; mesal: 2026-12-19 09:30") from exc
     if parsed.strftime(DATETIME_FORMAT) != value.strip():
-        raise ValueError("قالب تاریخ یا ساعت معتبر نیست.")
+        raise ValueError("Ghaleb-e tarikh ya saat motabar nist.")
     return parsed
 
 
@@ -27,7 +27,7 @@ def calculate_duration(entry_datetime: str, exit_datetime: str) -> int:
     exit_ = parse_datetime(exit_datetime)
     duration = int((exit_ - entry).total_seconds() // 60)
     if duration <= 0:
-        raise ValueError("زمان خروج باید بعد از زمان ورود باشد.")
+        raise ValueError("Zaman-e khorooj bayad ba'd az zaman-e vorood bashad.")
     return duration
 
 
@@ -61,10 +61,10 @@ class ParkingLot:
     def register_entry(self, plate_number: str, entry_datetime: str) -> ParkingRecord:
         plate = plate_number.strip().upper()
         if not plate:
-            raise ValueError("شماره پلاک نمی‌تواند خالی باشد.")
+            raise ValueError("Shomare pelak nemitavanad khali bashad.")
         parsed_entry = parse_datetime(entry_datetime)
         if any(r.active and r.plate_number == plate for r in self._records):
-            raise ValueError("برای این پلاک هنوز رکورد ورود فعال وجود دارد.")
+            raise ValueError("Baraye in pelak hanooz record-e vorood-e faal vojood darad.")
         record = ParkingRecord(
             self._next_ticket_id, plate, parsed_entry.strftime(DATETIME_FORMAT)
         )
@@ -79,9 +79,9 @@ class ParkingLot:
             if record.active and record.plate_number == plate
         ]
         if not matches:
-            raise ValueError("خودروی فعالی با این شماره پلاک پیدا نشد.")
+            raise ValueError("Khodro-ye faali ba in shomare pelak peyda nashod.")
         if len(matches) > 1:
-            raise ValueError("برای این پلاک چند رکورد فعال وجود دارد؛ خروج قابل ثبت نیست.")
+            raise ValueError("Baraye in pelak chand record-e faal vojood darad; khorooj ghabele sabt nist.")
         return matches[0]
 
     def register_exit(self, plate_number: str, exit_datetime: str) -> dict[str, int | str]:
@@ -113,46 +113,46 @@ class ParkingLot:
 
 
 def _money(value: int) -> str:
-    return f"{value:,} تومان"
+    return f"{value:,} toman"
 
 
 def run_cli() -> None:
     lot = ParkingLot()
-    print("سامانهٔ مدیریت پارکینگ")
-    print("قالب تاریخ و ساعت: YYYY-MM-DD HH:MM")
+    print("Samane-ye modiriyat-e parking")
+    print("Ghaleb-e tarikh va saat: YYYY-MM-DD HH:MM")
     while True:
-        print("\n1) ثبت ورود خودرو  2) ثبت خروج خودرو  3) خودروهای حاضر  4) خروج")
-        choice = input("انتخاب: ").strip()
+        print("\n1) Sabt-e vorood-e khodro  2) Sabt-e khorooj-e khodro  3) Khodro-haye hazer  4) Khorooj")
+        choice = input("Entekhab: ").strip()
         try:
             if choice == "1":
-                plate = input("شماره پلاک: ")
-                entry = input("تاریخ و ساعت ورود (YYYY-MM-DD HH:MM): ")
+                plate = input("Shomare pelak: ")
+                entry = input("Tarikh va saat-e vorood (YYYY-MM-DD HH:MM): ")
                 record = lot.register_entry(plate, entry)
-                print(f"ورود ثبت شد. شمارهٔ رسید: {record.ticket_id}")
+                print(f"Vorood sabt shod. Shomare resid: {record.ticket_id}")
             elif choice == "2":
-                plate = input("شماره پلاک: ")
-                exit_ = input("تاریخ و ساعت خروج (YYYY-MM-DD HH:MM): ")
+                plate = input("Shomare pelak: ")
+                exit_ = input("Tarikh va saat-e khorooj (YYYY-MM-DD HH:MM): ")
                 receipt = lot.register_exit(plate, exit_)
-                print(f"مدت توقف: {receipt['duration_minutes']} دقیقه")
-                print(f"مبلغ قبل از تخفیف: {_money(int(receipt['subtotal']))}")
-                print(f"تخفیف: {_money(int(receipt['discount']))}")
-                print(f"مبلغ قابل پرداخت: {_money(int(receipt['amount']))}")
+                print(f"Moddat-e tavaqof: {receipt['duration_minutes']} daghighe")
+                print(f"Mablagh ghabl az takhfif: {_money(int(receipt['subtotal']))}")
+                print(f"Takhfif: {_money(int(receipt['discount']))}")
+                print(f"Mablagh-e ghabel-e pardakht: {_money(int(receipt['amount']))}")
             elif choice == "3":
                 records = lot.active_records
                 if not records:
-                    print("در حال حاضر خودرویی در پارکینگ نیست.")
+                    print("Dar hale hazer khodroei dar parking nist.")
                 for record in records:
                     print(
-                        f"رسید {record.ticket_id} | پلاک: {record.plate_number} "
-                        f"| ورود: {record.entry_datetime}"
+                        f"Resid {record.ticket_id} | Pelak: {record.plate_number} "
+                        f"| Vorood: {record.entry_datetime}"
                     )
             elif choice == "4":
-                print("برنامه پایان یافت.")
+                print("Barname payan yaft.")
                 break
             else:
-                print("گزینه نامعتبر است.")
+                print("Gozine namotabar ast.")
         except ValueError as error:
-            print(f"خطا: {error}")
+            print(f"Khata: {error}")
 
 
 if __name__ == "__main__":
