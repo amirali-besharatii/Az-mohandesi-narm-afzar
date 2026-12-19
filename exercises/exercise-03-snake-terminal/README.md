@@ -1,38 +1,25 @@
-# تمرین ۳: بازی مار در ترمینال
+# Exercise 3: Terminal Snake game
 
-این نسخه مطابق صورت تمرین، یک بازی متنی و تعاملی است که داخل ترمینال اجرا می‌شود؛ برای اجرای آن به مرورگر یا کتابخانهٔ جانبی نیاز نیست.
+The game runs in an interactive terminal and uses only the Python standard library.
 
-## امکانات
-- حرکت با کلیدهای جهت‌دار یا کلیدهای W، A، S و D
-- خوردن غذا و افزایش طول مار
-- افزایش امتیاز به‌ازای هر غذا
-- افزایش تدریجی سرعت بازی
-- پایان بازی در صورت برخورد با دیوار یا بدن مار
-- شروع مجدد با R و خروج با Q
+## Features
+- Move with W/A/S/D or the arrow keys.
+- Three randomly positioned food items appear on the board; collected food is replaced while space remains.
+- Eating food increases the snake's length and score.
+- Game speed increases as the score rises.
+- Hitting a wall or the snake's body ends the round.
+- Press R to restart and Q to quit.
 
-## نیازمندی
-Python 3.10 یا جدیدتر. کتابخانهٔ خارجی لازم نیست.
-
-## اجرا
-از ریشهٔ مخزن اجرا کنید:
+## Requirements and run
+Python 3.10 or newer. Run from the repository root:
 
 ```bash
 python src/snake.py
 ```
 
-برنامه باید در یک ترمینال تعاملی اجرا شود؛ اجرای آن در پنجرهٔ خروجی غیرتعاملی بعضی محیط‌های برنامه‌نویسی پشتیبانی نمی‌شود. در Windows از Windows Terminal یا ترمینال VS Code استفاده کنید.
+Use a real interactive terminal (for example Windows Terminal or the VS Code terminal).
 
-## نمادهای صفحه
-- `@`: سر مار
-- `o`: بدن مار
-- `*`: غذا
-
-## منطق برنامه
-در هر نوبت، مختصات سر با توجه به جهت حرکت تغییر می‌کند. سپس برخورد با مرز صفحه و بخش‌های بدن بررسی می‌شود. اگر سر به غذا برسد، طول مار و امتیاز افزایش می‌یابد؛ در غیر این صورت آخرین خانهٔ بدن حذف می‌شود تا طول مار ثابت بماند.
-
-## تست
-از ریشهٔ مخزن:
-
+## Tests
 ```bash
-python -m unittest tests/test_exercise_03_snake.py -v
+PYTHONPATH=src python -m unittest discover -s tests -p 'test_exercise_03_snake.py' -v
 ```
