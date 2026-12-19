@@ -33,7 +33,7 @@ class SnakeLogicTests(unittest.TestCase):
         self.assertEqual(len(moved), 3)
 
     def test_body_collision(self):
-        _, _, hit = snake_game.advance_snake([(5, 5), (5, 6), (4, 6), (4, 5)], (0, -1), None)
+        _, _, hit = snake_game.advance_snake([(5, 5), (5, 6), (4, 6), (4, 5), (3, 5)], (-1, 0), None)
         self.assertTrue(hit)
 
     def test_moving_into_vacated_tail_is_allowed(self):
