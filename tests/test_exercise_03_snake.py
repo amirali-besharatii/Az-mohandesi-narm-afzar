@@ -3,7 +3,7 @@ import pathlib
 import sys
 import unittest
 
-MODULE_PATH = pathlib.Path(__file__).parents[1] / "exercises" / "exercise-03-snake-terminal" / "main.py"
+MODULE_PATH = pathlib.Path(__file__).parents[1] / "src" / "snake.py"
 SPEC = importlib.util.spec_from_file_location("exercise_03_snake", MODULE_PATH)
 snake_game = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = snake_game
