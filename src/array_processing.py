@@ -56,7 +56,7 @@ def print_results(original: Sequence[int], averages: Sequence[float]) -> None:
         group = original[index : index + WINDOW_SIZE]
         print(
             f"Khanehaye {index + 1} ta {index + WINDOW_SIZE}: "
-            f"{group} -> میانگین = {sum(group)} / 3 = {average:.2f}"
+            f"{group} -> miangin = {sum(group)} / 3 = {average:.2f}"
         )
 
     print(f"\nTedade onsor-e araye aval: {len(original)}")
