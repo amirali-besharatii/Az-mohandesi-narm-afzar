@@ -1,30 +1,35 @@
-# Exercise 4: Password checker and generator
+# تمرین ۴: بررسی و تولید رمز عبور
 
-## What it does
-The terminal program checks these required conditions:
-- At least 8 characters
-- At least one lowercase English letter
-- At least one uppercase English letter
-- At least one digit
-- At least one special character
+## عملکرد برنامه
+این برنامه رمز عبور را از طریق ترمینال دریافت کرده و شرایط زیر را بررسی می‌کند:
 
-If any required condition is missing, the password is reported as **weak**, the missing conditions are listed, and a random strong password meeting all requirements is suggested automatically. The program also warns about a small list of commonly used passwords.
+- حداقل ۸ کاراکتر داشته باشد.
+- حداقل یک حرف کوچک انگلیسی داشته باشد.
+- حداقل یک حرف بزرگ انگلیسی داشته باشد.
+- حداقل یک عدد داشته باشد.
+- حداقل یک کاراکتر خاص داشته باشد.
 
-The generator uses Python's `secrets` module and includes all four character groups.
+اگر حتی یکی از شرایط رعایت نشده باشد، برنامه رمز عبور را ضعیف اعلام می‌کند، موارد رعایت‌نشده را مشخص می‌کند و به‌صورت خودکار یک رمز عبور تصادفی و قوی که تمام شرایط را دارد پیشنهاد می‌دهد. همچنین دربارهٔ تعدادی از رمزهای عبور رایج هشدار می‌دهد.
 
-## Requirements
-Python 3.10 or newer. No third-party package is required.
+برای تولید رمز تصادفی از ماژول امن `secrets` در Python استفاده شده و رمز تولیدشده شامل هر چهار گروه کاراکتری است.
 
-## Run
-From the repository root:
+## پیش‌نیازها
+Python نسخهٔ 3.10 یا جدیدتر. نصب کتابخانهٔ جانبی لازم نیست.
+
+## نحوهٔ اجرا
+دستور زیر را از مسیر اصلی مخزن اجرا کنید:
 
 ```bash
 python src/password_tool.py
 ```
 
-Choose option 1 to check a password, option 2 to generate one, or 0 to exit. Password input is hidden while typing and is not saved by the program.
+- گزینهٔ ۱: بررسی قدرت رمز عبور
+- گزینهٔ ۲: تولید رمز عبور امن
+- گزینهٔ ۰: خروج از برنامه
 
-## Tests
+هنگام واردکردن رمز، کاراکترهای تایپ‌شده نمایش داده نمی‌شوند. برنامه رمز واردشده را در فایل ذخیره نمی‌کند.
+
+## اجرای تست‌ها
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -p 'test_exercise_04_password_tool.py' -v
 ```
