@@ -25,7 +25,7 @@ Python 3.10 یا جدیدتر؛ بدون کتابخانهٔ جانبی.
 از ریشهٔ مخزن اجرا کنید:
 
 ```bash
-python exercises/exercise-05-number-guessing/main.py
+python src/number_guessing.py
 ```
 
 در هر نوبت یک عدد صحیح در بازهٔ اعلام‌شده وارد کنید. پس از برد یا باخت می‌توانید دور دیگری را آغاز کنید.
