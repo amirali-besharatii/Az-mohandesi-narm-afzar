@@ -100,7 +100,7 @@ def list_interfaces() -> list[str]:
         from scapy.all import get_if_list
     except ImportError as exc:
         raise RuntimeError(
-            "Scapy نصب نیست. Ebteda vabastegi-haye tamrin ra nasb konid."
+            "Scapy nasb nist. Ebteda vabastegi-haye tamrin ra nasb konid."
         ) from exc
     return list(get_if_list())
 
@@ -173,7 +173,7 @@ def main() -> int:
     except (RuntimeError, OSError, PermissionError) as exc:
         print(f"Khata: {exc}", file=sys.stderr)
         print(
-            "Baraye namayesh-e basteha momken ast ejraye terminal ba dastresi-ye monaseb-e system عامل "
+            "Baraye namayesh-e basteha momken ast ejraye terminal ba dastresi-ye monaseb-e system amel "
             "va nasb-e Npcap (dar Windows) ya libpcap (dar Linux/macOS) lazem bashad.",
             file=sys.stderr,
         )
