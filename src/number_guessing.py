@@ -26,7 +26,7 @@ def play_round(input_fn=input, print_fn=print, randint_fn=random.randint):
     """Play one round; return True if the player guessed correctly."""
     print_fn("\nSath-e doshvary ra entekhab kon:")
     for key, (label, low, high, attempts) in DIFFICULTIES.items():
-        print_fn(f"{key}) {label} — عددی bین {low} تا {high}، {attempts} فرصت")
+        print_fn(f"{key}) {label} — adadی bین {low} ta {high}، {attempts} forsat")
     while True:
         choice = input_fn("Entekhab (1, 2 ya 3): ").strip()
         if choice in DIFFICULTIES:
@@ -39,7 +39,7 @@ def play_round(input_fn=input, print_fn=print, randint_fn=random.randint):
 
     for attempt in range(1, max_attempts + 1):
         while True:
-            raw = input_fn(f"حدس {attempt} از {max_attempts}: ").strip()
+            raw = input_fn(f"hads {attempt} az {max_attempts}: ").strip()
             try:
                 guess = int(raw)
             except ValueError:
