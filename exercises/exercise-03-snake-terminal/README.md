@@ -1,25 +1,25 @@
-# Exercise 3: Terminal Snake game
+# تمرین ۳: بازی مار در ترمینال
 
-The game runs in an interactive terminal and uses only the Python standard library.
+این بازی در محیط تعاملی ترمینال اجرا می‌شود و فقط از کتابخانه‌های استاندارد Python استفاده می‌کند.
 
-## Features
-- Move with W/A/S/D or the arrow keys.
-- Three randomly positioned food items appear on the board; collected food is replaced while space remains.
-- Eating food increases the snake's length and score.
-- Game speed increases as the score rises.
-- Hitting a wall or the snake's body ends the round.
-- Press R to restart and Q to quit.
+## امکانات بازی
+- حرکت مار با کلیدهای W، A، S، D یا کلیدهای جهت‌دار.
+- نمایش هم‌زمان سه آیتم غذایی در موقعیت‌های تصادفی؛ پس از جمع‌آوری هر آیتم، در صورت وجود فضای خالی آیتم جدیدی ظاهر می‌شود.
+- با خوردن آیتم غذایی، طول مار و امتیاز افزایش پیدا می‌کند.
+- با افزایش امتیاز، سرعت بازی بیشتر می‌شود.
+- برخورد مار با دیواره یا بدن خودش باعث پایان دور بازی می‌شود.
+- با کلید R می‌توانید بازی را از ابتدا شروع کنید و با کلید Q از بازی خارج شوید.
 
-## Requirements and run
-Python 3.10 or newer. Run from the repository root:
+## پیش‌نیازها و نحوهٔ اجرا
+Python نسخهٔ 3.10 یا جدیدتر. دستور زیر را از مسیر اصلی مخزن اجرا کنید:
 
 ```bash
 python src/snake.py
 ```
 
-Use a real interactive terminal (for example Windows Terminal or the VS Code terminal).
+برنامه باید در یک ترمینال تعاملی واقعی اجرا شود؛ برای مثال Windows Terminal یا ترمینال داخلی VS Code.
 
-## Tests
+## اجرای تست‌ها
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -p 'test_exercise_03_snake.py' -v
 ```
