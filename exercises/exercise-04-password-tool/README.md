@@ -1,37 +1,30 @@
-# تمرین ۴: بررسی و تولید رمز عبور
+# Exercise 4: Password checker and generator
 
-برنامهٔ ترمینالی برای بررسی قدرت رمز عبور و تولید رمز تصادفی امن با کتابخانه‌های استاندارد Python.
+## What it does
+The terminal program checks these required conditions:
+- At least 8 characters
+- At least one lowercase English letter
+- At least one uppercase English letter
+- At least one digit
+- At least one special character
 
-## امکانات
-- دریافت رمز برای بررسی، بدون نمایش حروف هنگام تایپ
-- بررسی طول حداقل ۱۲ نویسه
-- بررسی وجود حروف کوچک و بزرگ، عدد و نویسهٔ ویژه
-- هشدار برای چند رمز عبور بسیار رایج
-- ارائهٔ امتیاز، سطح قدرت و پیشنهادهای بهبود
-- تولید رمز با طول انتخابی بین ۱۲ تا ۶۴ نویسه
-- استفاده از ماژول `secrets` برای انتخاب تصادفی امن
+If any required condition is missing, the password is reported as **weak**, the missing conditions are listed, and a random strong password meeting all requirements is suggested automatically. The program also warns about a small list of commonly used passwords.
 
-## نیازمندی
-Python 3.10 یا جدیدتر. هیچ کتابخانهٔ جانبی لازم نیست.
+The generator uses Python's `secrets` module and includes all four character groups.
 
-## اجرا
-از ریشهٔ مخزن:
+## Requirements
+Python 3.10 or newer. No third-party package is required.
+
+## Run
+From the repository root:
 
 ```bash
 python src/password_tool.py
 ```
 
-از منوی برنامه، گزینهٔ ۱ برای بررسی رمز و گزینهٔ ۲ برای تولید رمز را انتخاب کنید.
+Choose option 1 to check a password, option 2 to generate one, or 0 to exit. Password input is hidden while typing and is not saved by the program.
 
-## معیارهای بررسی
-برای ارزیابی، پنج معیار بررسی می‌شود: طول حداقل ۱۲ نویسه، وجود حرف کوچک، حرف بزرگ، عدد و نویسهٔ ویژه. این بررسی یک معیار آموزشی ساده است و جایگزین بررسی نشت رمز یا سیاست‌های امنیتی یک سامانه نیست.
-
-## حریم خصوصی
-رمز واردشده با ورودی مخفی دریافت می‌شود و برنامه آن را در فایل یا گزارش ذخیره نمی‌کند. رمز تولیدشده فقط در ترمینال نمایش داده می‌شود؛ آن را در محل امنی مانند مدیر رمز عبور مورد اعتماد نگهداری کنید و در مخزن کد قرار ندهید.
-
-## اجرای تست‌ها
-از ریشهٔ مخزن:
-
+## Tests
 ```bash
-python -m unittest tests/test_exercise_04_password_tool.py -v
+PYTHONPATH=src python -m unittest discover -s tests -p 'test_exercise_04_password_tool.py' -v
 ```
