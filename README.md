@@ -132,12 +132,16 @@ python src/parking.py
 .
 ├── README.md
 ├── docs/
-├── exercises/\n│   ├── exercise-01-array-processing/\n│   ├── exercise-02-network-packets/\n│   ├── exercise-03-snake-terminal/\n│   ├── exercise-04-password-tool/\n│   └── exercise-05-number-guessing/\n├── games/snake/
-├── projects/parking/
+├── exercises/
+│   ├── exercise-01-array-processing/
+│   ├── exercise-02-network-packets/
+│   ├── exercise-03-snake-terminal/
+│   ├── exercise-04-password-tool/
+│   └── exercise-05-number-guessing/
+├── games/snake/
+├── projects/parking/          # تمرین ۶
 ├── sessions/
-├── src/
-│   ├── fire_monitor/
-│   └── parking.py
+├── src/parking.py
 └── tests/
 ```
 
