@@ -95,11 +95,17 @@
   const number = value => new Intl.NumberFormat("fa-IR").format(value);
   const money = value => number(value) + " تومان";
   const parseDateTime = value => {
-    if (!/^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d$/.test(value)) {
-      throw new Error("تاریخ و ساعت را معتبر وارد کنید.");
+    const match = /^(\d{4})-(\d{2})-(\d{2})T([01]\d|2[0-3]):([0-5]\d)$/.exec(value);
+    if (!match) throw new Error("تاریخ و ساعت را معتبر وارد کنید.");
+    const [, yearText, monthText, dayText, hourText, minuteText] = match;
+    const year = Number(yearText), month = Number(monthText), day = Number(dayText);
+    const hour = Number(hourText), minute = Number(minuteText);
+    const parsed = new Date(year, month - 1, day, hour, minute);
+    if (parsed.getFullYear() !== year || parsed.getMonth() !== month - 1 ||
+        parsed.getDate() !== day || parsed.getHours() !== hour ||
+        parsed.getMinutes() !== minute) {
+      throw new Error("تاریخ واردشده معتبر نیست.");
     }
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) throw new Error("تاریخ و ساعت معتبر نیست.");
     return parsed;
   };
   const duration = (entry, exit) => {
