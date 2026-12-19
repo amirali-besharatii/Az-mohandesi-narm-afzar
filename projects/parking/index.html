@@ -48,28 +48,26 @@
     <a class="back" href="../../">بازگشت به صفحهٔ پروژه‌ها</a>
   </header>
   <section class="rates" aria-label="تعرفه‌ها">
-    <div class="rate"><span>ورودی ثابت</span><strong>۱۰٬۰۰۰ تومان</strong></div>
-    <div class="rate"><span>هر ساعت کامل</span><strong>۲۰٬۰۰۰ تومان</strong></div>
-    <div class="rate"><span>تخفیف توقف ۸ ساعت یا بیشتر</span><strong>۲۰٪</strong></div>
+    <div class="rate"><span>ورودی ثابت</span><strong>۲۰٬۰۰۰ تومان</strong></div>
+    <div class="rate"><span>هر ساعت کامل</span><strong>۱۰٬۰۰۰ تومان</strong></div>
+    <div class="rate"><span>تخفیف توقف بیشتر از ۸ ساعت</span><strong>۲۰٪</strong></div>
   </section>
   <section class="grid">
     <form class="panel" id="entry-form">
       <h2>ثبت ورود خودرو</h2>
-      <label for="entry-name">نام یا مدل خودرو</label>
-      <input id="entry-name" maxlength="60" placeholder="مثلاً پراید" required>
-      <label for="entry-time">ساعت ورود</label>
-      <input id="entry-time" type="time" required>
+      <label for="entry-plate">شماره پلاک خودرو</label>
+      <input id="entry-plate" maxlength="30" placeholder="شماره پلاک" required>
+      <label for="entry-datetime">تاریخ و ساعت ورود</label>
+      <input id="entry-datetime" type="datetime-local" required>
       <button class="primary" type="submit">ثبت ورود</button>
       <p class="message" id="entry-message" role="status"></p>
     </form>
     <form class="panel" id="exit-form">
       <h2>ثبت خروج و محاسبهٔ هزینه</h2>
-      <label for="exit-name">نام یا مدل خودرو</label>
-      <input id="exit-name" maxlength="60" placeholder="نام ثبت‌شده هنگام ورود" required>
-      <label for="exit-entry">ساعت ورود ثبت‌شده</label>
-      <input id="exit-entry" type="time" required>
-      <label for="exit-time">ساعت خروج</label>
-      <input id="exit-time" type="time" required>
+      <label for="exit-plate">شماره پلاک خودرو</label>
+      <input id="exit-plate" maxlength="30" placeholder="شماره پلاک ثبت‌شده" required>
+      <label for="exit-datetime">تاریخ و ساعت خروج</label>
+      <input id="exit-datetime" type="datetime-local" required>
       <button class="primary" type="submit">محاسبه و ثبت خروج</button>
       <p class="message" id="exit-message" role="status"></p>
       <div id="receipt" class="receipt" hidden></div>
@@ -79,7 +77,7 @@
     <h2>خودروهای حاضر در پارکینگ <span id="active-count">(۰)</span></h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>شماره رسید</th><th>خودرو</th><th>ساعت ورود</th><th>وضعیت</th></tr></thead>
+        <thead><tr><th>شماره رسید</th><th>شماره پلاک</th><th>تاریخ و ساعت ورود</th><th>وضعیت</th></tr></thead>
         <tbody id="active-list"><tr><td class="empty" colspan="4">هنوز خودرویی ثبت نشده است.</td></tr></tbody>
       </table>
     </div>
@@ -89,8 +87,8 @@
 <script>
 (() => {
   "use strict";
-  const ENTRY_FEE = 10000;
-  const HOURLY_FEE = 20000;
+  const ENTRY_FEE = 20000;
+  const HOURLY_FEE = 10000;
   const records = [];
   let nextId = 1;
   const $ = id => document.getElementById(id);
@@ -120,7 +118,7 @@
     }
     active.forEach(record => {
       const row = document.createElement("tr");
-      [number(record.id), record.name, record.entry, "حاضر"].forEach(value => {
+      [number(record.id), record.plate, record.entry.replace("T", " "), "حاضر"].forEach(value => {
         const cell = document.createElement("td");
         cell.textContent = value;
         row.appendChild(cell);
@@ -130,11 +128,12 @@
   }
   $("entry-form").addEventListener("submit", event => {
     event.preventDefault();
-    const name = $("entry-name").value.trim();
-    const entry = $("entry-time").value;
-    if (!name || !entry) return showMessage("entry-message", "نام خودرو و ساعت ورود را وارد کنید.", true);
-    try { toMinutes(entry); } catch (error) { return showMessage("entry-message", error.message, true); }
-    const record = {id:nextId++, name, entry, active:true};
+    const plate = $("entry-plate").value.trim().toUpperCase();
+    const entry = $("entry-datetime").value;
+    if (!plate || !entry) return showMessage("entry-message", "شماره پلاک و تاریخ و ساعت ورود را وارد کنید.", true);
+    try { parseDateTime(entry); } catch (error) { return showMessage("entry-message", error.message, true); }
+    if (records.some(record => record.active && record.plate === plate)) return showMessage("entry-message", "برای این پلاک هنوز ورود فعالی ثبت شده است.", true);
+    const record = {id:nextId++, plate, entry, active:true};
     records.push(record);
     showMessage("entry-message", "ورود ثبت شد. شماره رسید: " + number(record.id));
     $("entry-form").reset();
@@ -143,16 +142,15 @@
   $("exit-form").addEventListener("submit", event => {
     event.preventDefault();
     $("receipt").hidden = true;
-    const name = $("exit-name").value.trim();
-    const entry = $("exit-entry").value;
-    const exit = $("exit-time").value;
-    const matches = records.filter(record => record.active && record.name.toLocaleLowerCase("fa") === name.toLocaleLowerCase("fa") && record.entry === entry);
+    const plate = $("exit-plate").value.trim().toUpperCase();
+    const exit = $("exit-datetime").value;
+    const matches = records.filter(record => record.active && record.plate === plate);
     if (matches.length !== 1) return showMessage("exit-message", matches.length ? "چند رکورد مشابه وجود دارد؛ مشخصات ورود را دقیق‌تر کنید." : "رکورد فعال متناظر پیدا نشد.", true);
     let minutes;
     try { minutes = duration(entry, exit); } catch (error) { return showMessage("exit-message", error.message, true); }
     const hours = Math.floor(minutes / 60);
     const subtotal = ENTRY_FEE + hours * HOURLY_FEE;
-    const discount = minutes >= 480 ? Math.round(subtotal * .20) : 0;
+    const discount = minutes > 480 ? Math.round(subtotal * .20) : 0;
     const total = subtotal - discount;
     matches[0].active = false;
     matches[0].exit = exit;
