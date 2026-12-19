@@ -3,30 +3,25 @@
 
 مخزن تمرین‌ها، مستندات و نمونه‌کدهای ۱۰ جلسهٔ آزمایشگاه مهندسی نرم‌افزار.
 
-> **پروژهٔ اصلی مشترک سه درس:** سیستم هوشمند کشف و اطفای حریق (Intelligent Fire Detection and Suppression System).
-> - [درس مهندسی نرم‌افزار](https://github.com/amirali-besharatii/mohandesi-narma-afzar)
-> - [آزمایشگاه مهندسی نرم‌افزار](https://github.com/amirali-besharatii/Az-mohandesi-narm-afzar)
-> - [سیستم‌های نهفته و بیدرنگ](https://github.com/amirali-besharatii/EmbeddedsystemEhteragh)
+این مخزن شامل تمرین‌های عملی برنامه‌نویسی، نمونه‌کدها و مستندات درس آزمایشگاه مهندسی نرم‌افزار است.
 
-## پروژه‌های تعاملی
+## تمرین‌های عملی
 
-### بازی مار (Snake)
+### تمرین ۳: بازی مار (Snake)
 نسخهٔ تحویلی تمرین، بازی مار در محیط ترمینال با کنترل صفحه‌کلید، امتیاز و افزایش سرعت است.
 
 - [صفحهٔ تمرین مار در ترمینال](exercises/exercise-03-snake-terminal/)
 - [سورس کد پایتون](exercises/exercise-03-snake-terminal/main.py)
 - اجرای بازی: `python exercises/exercise-03-snake-terminal/main.py`
 
-### سامانه مدیریت پارکینگ
-برنامهٔ آموزشی ثبت ورود و خروج با شماره پلاک و تاریخ/ساعت کامل، نمایش خودروهای حاضر و محاسبهٔ هزینه طبق تعرفهٔ تمرین ۶.
+### تمرین ۶: سامانه مدیریت پارکینگ
+برنامهٔ آموزشی ثبت ورود و خروج با شماره پلاک و تاریخ/ساعت کامل، نمایش خودروهای حاضر و محاسبهٔ هزینه طبق تعرفهٔ تمرین.
 
 - [اجرای نسخهٔ مرورگری پارکینگ](https://amirali-besharatii.github.io/Az-mohandesi-narm-afzar/projects/parking/)
 - [مشاهدهٔ مستندات پروژه](docs/parking-project.md)
 - اجرای نسخهٔ خط فرمان: `python src/parking.py`
 
 تعرفهٔ تمرین ۶ شامل ۲۰٬۰۰۰ تومان ورودی، ۱۰٬۰۰۰ تومان برای هر ساعت کامل و ۲۰٪ تخفیف فقط برای توقف بیشتر از ۸ ساعت است. ورود و خروج با تاریخ و ساعت کامل ثبت می‌شوند. اطلاعات نسخه‌های فعلی فقط در حافظه نگهداری می‌شوند.
-
-## تمرین‌های برنامه‌نویسی
 
 ### تمرین ۱: پردازش آرایه
 تولید ۱۰۰ عدد صحیح تصادفی و محاسبهٔ میانگین پنجره‌های سه‌تایی متوالی و هم‌پوشان.
@@ -100,6 +95,21 @@ python exercises/exercise-04-password-tool/main.py
 python exercises/exercise-05-number-guessing/main.py
 ```
 
+### تمرین ۶: سامانهٔ مدیریت پارکینگ
+
+ثبت ورود و خروج با شماره پلاک و تاریخ/ساعت کامل، محاسبهٔ مدت توقف و اعمال تعرفهٔ ورودی، هزینهٔ ساعت کامل و تخفیف.
+
+- [نسخهٔ مرورگری](projects/parking/)
+- [کد پایتون](src/parking.py)
+- [مستندات و نمونهٔ محاسبه](docs/parking-project.md)
+- [تست‌ها](tests/test_parking.py)
+
+اجرا از ریشهٔ مخزن:
+
+```bash
+python src/parking.py
+```
+
 ## محدوده و ایمنی
 پروژه‌های این مخزن آموزشی هستند. نمونه‌کدهای سامانهٔ حریق در سطح تحلیل، طراحی و شبیه‌سازی با داده‌های ساختگی باقی می‌مانند و فرمانی به تجهیزات واقعی ارسال نمی‌کنند.
 
@@ -136,7 +146,6 @@ python exercises/exercise-05-number-guessing/main.py
 
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -v
-PYTHONPATH=src python -m fire_monitor.demo
 python src/parking.py
 ```
 
