@@ -20,7 +20,7 @@ Python نسخهٔ ۳.۱۰ یا جدیدتر؛ کتابخانهٔ خارجی لا
 از ریشهٔ مخزن اجرا کنید:
 
 ```bash
-python exercises/exercise-01-array-processing/main.py
+python src/array_processing.py
 ```
 
 یا ابتدا وارد پوشهٔ تمرین شوید:
