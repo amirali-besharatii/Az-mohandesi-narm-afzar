@@ -1,49 +1,20 @@
-# تمرین ۱: پردازش آرایه
+# Exercise 1: Array processing
 
-## شرح برنامه
+The program creates an array of 100 random integers (1 to 100), then calculates the average of every three consecutive, overlapping values. The second array contains 98 averages.
 
-برنامه ابتدا یک آرایه شامل **۱۰۰ عدد صحیح تصادفی** در بازهٔ ۱ تا ۱۰۰ تولید می‌کند. سپس میانگین هر سه عنصر متوالی را محاسبه کرده و در آرایهٔ دوم قرار می‌دهد.
+## Requirements
+Python 3.10 or newer. No third-party package is required.
 
-در این تمرین گروه‌ها **هم‌پوشانی دارند**؛ یعنی:
-- میانگین اول از عناصر خانه‌های ۱، ۲ و ۳ به دست می‌آید.
-- میانگین دوم از عناصر خانه‌های ۲، ۳ و ۴ به دست می‌آید.
-- این روند تا سه عنصر آخر ادامه پیدا می‌کند.
-
-بنابراین از ۱۰۰ عنصر، **۹۸ میانگین** تولید می‌شود. میانگین‌ها اعشاری نگهداری می‌شوند تا بخش اعشاری نتیجه از بین نرود.
-
-## پیش‌نیاز
-
-Python نسخهٔ ۳.۱۰ یا جدیدتر؛ کتابخانهٔ خارجی لازم نیست.
-
-## اجرا از ترمینال
-
-از ریشهٔ مخزن اجرا کنید:
+## Run
+From the repository root:
 
 ```bash
 python src/array_processing.py
 ```
 
-یا ابتدا وارد پوشهٔ تمرین شوید:
+The program prints the original array, the averages array, and the details of each three-value calculation.
 
+## Tests
 ```bash
-cd exercises/exercise-01-array-processing
-python main.py
+PYTHONPATH=src python -m unittest discover -s tests -p 'test_exercise_01.py' -v
 ```
-
-## خروجی برنامه
-
-برنامه موارد زیر را نمایش می‌دهد:
-1. آرایهٔ اول شامل ۱۰۰ عدد تصادفی.
-2. آرایهٔ دوم شامل ۹۸ میانگین.
-3. جزئیات هر محاسبه، شامل سه عدد متوالی و میانگین آن‌ها.
-4. تعداد عناصر دو آرایه.
-
-## منطق محاسبه
-
-برای هر اندیس شروع از صفر تا ۹۷، سه عنصر متوالی انتخاب می‌شود:
-
-```python
-average = (values[i] + values[i + 1] + values[i + 2]) / 3
-```
-
-تابع `calculate_sliding_averages` این محاسبه را برای تمام پنجره‌های ممکن انجام می‌دهد. تابع `generate_random_array` نیز تولید اعداد تصادفی را بر عهده دارد.
