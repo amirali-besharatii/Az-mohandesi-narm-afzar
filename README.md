@@ -11,8 +11,8 @@
 نسخهٔ تحویلی تمرین، بازی مار در محیط ترمینال با کنترل صفحه‌کلید، امتیاز و افزایش سرعت است.
 
 - [صفحهٔ تمرین مار در ترمینال](exercises/exercise-03-snake-terminal/)
-- [سورس کد پایتون](exercises/exercise-03-snake-terminal/main.py)
-- اجرای بازی: `python exercises/exercise-03-snake-terminal/main.py`
+- [سورس کد پایتون](src/snake.py)
+- اجرای بازی: `python src/snake.py`
 
 ### تمرین ۶: سامانه مدیریت پارکینگ
 برنامهٔ آموزشی ثبت ورود و خروج با شماره پلاک و تاریخ/ساعت کامل، نمایش خودروهای حاضر و محاسبهٔ هزینه طبق تعرفهٔ تمرین.
@@ -27,13 +27,13 @@
 تولید ۱۰۰ عدد صحیح تصادفی و محاسبهٔ میانگین پنجره‌های سه‌تایی متوالی و هم‌پوشان.
 
 - [صفحهٔ تمرین ۱](exercises/exercise-01-array-processing/)
-- [سورس کد پایتون](exercises/exercise-01-array-processing/main.py)
+- [سورس کد پایتون](src/array_processing.py)
 - [راهنمای اجرا و توضیحات](exercises/exercise-01-array-processing/README.md)
 
 اجرای تمرین از ریشهٔ مخزن:
 
 ```bash
-python exercises/exercise-01-array-processing/main.py
+python src/array_processing.py
 ```
 
 ### تمرین ۲: نمایش بسته‌های شبکه
@@ -41,14 +41,14 @@ python exercises/exercise-01-array-processing/main.py
 فهرست رابط‌های شبکه، انتخاب رابط و نمایش فرادادهٔ ۱۰۰ بسته با Python و Scapy.
 
 - [صفحهٔ تمرین ۲](exercises/exercise-02-network-packets/)
-- [سورس کد پایتون](exercises/exercise-02-network-packets/main.py)
+- [سورس کد پایتون](src/network_packets.py)
 - [راهنمای نصب و اجرا](exercises/exercise-02-network-packets/README.md)
 
 نصب و اجرا از ریشهٔ مخزن:
 
 ```bash
-python -m pip install -r exercises/exercise-02-network-packets/requirements.txt
-python exercises/exercise-02-network-packets/main.py
+python -m pip install -r src/requirements.txt
+python src/network_packets.py
 ```
 
 برای دریافت بسته‌ها ممکن است دسترسی مناسب سیستم‌عامل و نصب Npcap (در Windows) یا libpcap (در Linux/macOS) لازم باشد. برنامه فقط فراداده را نمایش می‌دهد و محتوای بسته‌ها را چاپ یا ذخیره نمی‌کند. فقط در شبکه‌هایی اجرا شود که مجوز بررسی آن‌ها وجود دارد.
@@ -58,13 +58,13 @@ python exercises/exercise-02-network-packets/main.py
 بازی تعاملی ترمینالی با حرکت مار، خوردن غذا، افزایش طول و امتیاز، تشخیص برخورد و شروع مجدد.
 
 - [صفحهٔ تمرین ۳](exercises/exercise-03-snake-terminal/)
-- [سورس کد پایتون](exercises/exercise-03-snake-terminal/main.py)
+- [سورس کد پایتون](src/snake.py)
 - [راهنمای اجرا](exercises/exercise-03-snake-terminal/README.md)
 
 اجرا از ریشهٔ مخزن:
 
 ```bash
-python exercises/exercise-03-snake-terminal/main.py
+python src/snake.py
 ```
 
 ### تمرین ۴: بررسی و تولید رمز عبور
@@ -72,13 +72,13 @@ python exercises/exercise-03-snake-terminal/main.py
 بررسی قدرت رمز با معیارهای طول و تنوع نویسه‌ها، و تولید رمز تصادفی با ماژول امن `secrets`.
 
 - [صفحهٔ تمرین ۴](exercises/exercise-04-password-tool/)
-- [سورس کد پایتون](exercises/exercise-04-password-tool/main.py)
+- [سورس کد پایتون](src/password_tool.py)
 - [راهنمای اجرا](exercises/exercise-04-password-tool/README.md)
 
 اجرا از ریشهٔ مخزن:
 
 ```bash
-python exercises/exercise-04-password-tool/main.py
+python src/password_tool.py
 ```
 
 ### تمرین ۵: بازی حدس عدد
@@ -86,13 +86,13 @@ python exercises/exercise-04-password-tool/main.py
 بازی ترمینالی با سه سطح دشواری، تعداد فرصت محدود، راهنمایی بیشتر/کمتر و امکان شروع دوباره.
 
 - [صفحهٔ تمرین ۵](exercises/exercise-05-number-guessing/)
-- [سورس کد پایتون](exercises/exercise-05-number-guessing/main.py)
+- [سورس کد پایتون](src/number_guessing.py)
 - [راهنمای اجرا](exercises/exercise-05-number-guessing/README.md)
 
 اجرا از ریشهٔ مخزن:
 
 ```bash
-python exercises/exercise-05-number-guessing/main.py
+python src/number_guessing.py
 ```
 
 ### تمرین ۶: سامانهٔ مدیریت پارکینگ
@@ -141,7 +141,13 @@ python src/parking.py
 ├── games/snake/
 ├── projects/parking/          # تمرین ۶
 ├── sessions/
-├── src/parking.py
+├── src/
+│   ├── array_processing.py
+│   ├── network_packets.py
+│   ├── snake.py
+│   ├── password_tool.py
+│   ├── number_guessing.py
+│   └── parking.py
 └── tests/
 ```
 
