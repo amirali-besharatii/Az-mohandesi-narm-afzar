@@ -2,16 +2,16 @@
 import random
 
 DIFFICULTIES = {
-    "1": ("آسان", 1, 50, 10),
-    "2": ("متوسط", 1, 100, 8),
-    "3": ("سخت", 1, 200, 7),
+    "1": ("Asan", 1, 50, 10),
+    "2": ("Motavaset", 1, 100, 8),
+    "3": ("Sakht", 1, 200, 7),
 }
 
 
 def difficulty_settings(choice):
     """Return (label, lower_bound, upper_bound, attempts) for a level."""
     if choice not in DIFFICULTIES:
-        raise ValueError("سطح دشواری نامعتبر است.")
+        raise ValueError("Sath-e doshvary namotabar ast.")
     return DIFFICULTIES[choice]
 
 
@@ -24,51 +24,49 @@ def evaluate_guess(secret, guess):
 
 def play_round(input_fn=input, print_fn=print, randint_fn=random.randint):
     """Play one round; return True if the player guessed correctly."""
-    print_fn("\nسطح دشواری را انتخاب کن:")
+    print_fn("\nSath-e doshvary ra entekhab kon:")
     for key, (label, low, high, attempts) in DIFFICULTIES.items():
-        print_fn(f"{key}) {label} — عددی بین {low} تا {high}، {attempts} فرصت")
+        print_fn(f"{key}) {label} — عددی bین {low} تا {high}، {attempts} فرصت")
     while True:
-        choice = input_fn("انتخاب (۱، ۲ یا ۳): ").strip()
-        # Accept Persian and Arabic numerals as well as English digits.
-        choice = choice.translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789"))
+        choice = input_fn("Entekhab (1, 2 ya 3): ").strip()
         if choice in DIFFICULTIES:
             break
-        print_fn("انتخاب نامعتبر است؛ یکی از گزینه‌های ۱، ۲ یا ۳ را وارد کن.")
+        print_fn("Entekhab namotabar ast; yeki az gozinehaye 1, 2 ya 3 ra vared kon.")
 
     label, lower, upper, max_attempts = difficulty_settings(choice)
     secret = randint_fn(lower, upper)
-    print_fn(f"یک عدد بین {lower} و {upper} انتخاب شده است. سطح: {label}")
+    print_fn(f"Yek adad beyn-e {lower} va {upper} entekhab shode ast. Sath: {label}")
 
     for attempt in range(1, max_attempts + 1):
         while True:
             raw = input_fn(f"حدس {attempt} از {max_attempts}: ").strip()
             try:
-                guess = int(raw.translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")))
+                guess = int(raw)
             except ValueError:
-                print_fn("لطفاً یک عدد صحیح وارد کن.")
+                print_fn("Lotfan yek adad-e sahih vared kon.")
                 continue
             if lower <= guess <= upper:
                 break
-            print_fn(f"عدد باید بین {lower} و {upper} باشد.")
+            print_fn(f"Adad bayad beyn-e {lower} va {upper} bashad.")
 
         result = evaluate_guess(secret, guess)
         if result == "correct":
-            print_fn(f"آفرین! عدد درست بود. تعداد حدس‌ها: {attempt}")
+            print_fn(f"Afarin! Adad dorost bood. Tedad-e hads-ha: {attempt}")
             return True
-        print_fn("عدد مخفی بزرگ‌تر است." if result == "low" else "عدد مخفی کوچک‌تر است.")
+        print_fn("Adad-e makhfi bozorgtar ast." if result == "low" else "Adad-e makhfi koochaktar ast.")
 
-    print_fn(f"فرصت‌ها تمام شد. عدد درست {secret} بود.")
+    print_fn(f"Forsatha tamam shod. Adad-e dorost {secret} bood.")
     return False
 
 
 def main():
     print_fn = print
-    print_fn("=== بازی حدس عدد ===")
+    print_fn("=== Bazi-ye hads-e adad ===")
     while True:
         play_round()
-        answer = input("دوباره بازی می‌کنی؟ (بله/خیر): ").strip().casefold()
-        if answer not in {"بله", "ب", "yes", "y"}:
-            print("خدانگهدار!")
+        answer = input("Dobare bazi mikoni? (bale/kheyr): ").strip().casefold()
+        if answer not in {"bale", "b", "yes", "y"}:
+            print("Khoda negahdar!")
             break
 
 
