@@ -8,9 +8,8 @@ from pathlib import Path
 
 MODULE_PATH = (
     Path(__file__).resolve().parents[1]
-    / "exercises"
-    / "exercise-01-array-processing"
-    / "main.py"
+    / "src"
+    / "array_processing.py"
 )
 SPEC = importlib.util.spec_from_file_location("exercise_01", MODULE_PATH)
 assert SPEC is not None and SPEC.loader is not None
