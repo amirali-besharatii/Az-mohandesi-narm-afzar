@@ -69,7 +69,7 @@ def generate_password(length: int = 16, use_lower: bool = True,
 
 
 def print_report(report: dict) -> None:
-    print(f"\\nStrength: {report['label']} ({report['score']}/{report['maximum_score']})")
+    print(f"\nStrength: {report['label']} ({report['score']}/{report['maximum_score']})")
     labels = {
         "at_least_8_characters": "At least 8 characters",
         "lowercase": "Lowercase English letter",
@@ -93,7 +93,7 @@ def run_checker() -> None:
     print_report(report)
     if report["label"] == "weak":
         suggestion = generate_password()
-        print("\\nSuggested secure password:")
+        print("\nSuggested secure password:")
         print(suggestion)
     # The entered password is never written to disk or logs.
 
@@ -103,13 +103,13 @@ def run_generator() -> None:
     length = 16 if not raw_length else int(raw_length)
     if not 8 <= length <= 64:
         raise ValueError("Choose a length from 8 to 64.")
-    print("\\nGenerated password:")
+    print("\nGenerated password:")
     print(generate_password(length))
 
 
 def main() -> None:
     while True:
-        print("\\n=== Password Tool ===")
+        print("\n=== Password Tool ===")
         print("1. Check password strength")
         print("2. Generate a secure password")
         print("0. Exit")
