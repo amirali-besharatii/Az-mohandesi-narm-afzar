@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>تمرین ۱ | پردازش آرایه</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d1522;--panel:#172337;--line:#30445f;--muted:#a9b8cb;--accent:#93c5fd}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#243b59 0,#0d1522 55%);color:#f4f7fb;font-family:Tahoma,Arial,sans-serif;padding:24px;line-height:2}
+    main{width:min(100%,850px);margin:auto}
+    a{color:var(--accent)}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0}
+    h1{font-size:clamp(26px,5vw,36px);line-height:1.5;margin:12px 0}
+    h2{font-size:20px;margin-top:0}
+    p,li{color:#d4deeb}
+    pre{direction:ltr;text-align:left;overflow:auto;background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:14px}
+    code{font-family:Consolas,monospace}
+    .links{display:flex;flex-wrap:wrap;gap:14px}
+    .back{display:inline-block;margin-bottom:12px}
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="../../">← بازگشت به صفحهٔ اصلی آزمایشگاه</a>
+  <h1>تمرین ۱: پردازش آرایه</h1>
+  <p>تولید آرایه‌ای شامل ۱۰۰ عدد صحیح تصادفی و محاسبهٔ میانگین تمام سه‌تایی‌های متوالی.</p>
+  <section class="panel">
+    <h2>شرح عملکرد</h2>
+    <ul>
+      <li>تولید ۱۰۰ عدد صحیح تصادفی در بازهٔ ۱ تا ۱۰۰.</li>
+      <li>انتخاب سه عنصر متوالی و محاسبهٔ میانگین آن‌ها.</li>
+      <li>حرکت یک خانه‌ای در آرایه و محاسبهٔ سه‌تایی بعدی؛ گروه‌ها هم‌پوشانی دارند.</li>
+      <li>نمایش آرایهٔ اصلی، آرایهٔ میانگین‌ها و جزئیات تمام محاسبات در ترمینال.</li>
+    </ul>
+    <p>با ۱۰۰ عدد ورودی، ۹۸ پنجرهٔ سه‌تایی و در نتیجه ۹۸ میانگین خواهیم داشت.</p>
+  </section>
+  <section class="panel">
+    <h2>اجرا از ترمینال</h2>
+    <pre><code>python exercises/exercise-01-array-processing/main.py</code></pre>
+    <p>نیازمندی: Python 3.10 یا جدیدتر. نصب کتابخانهٔ جانبی لازم نیست.</p>
+  </section>
+  <section class="panel">
+    <h2>فایل‌های تمرین</h2>
+    <div class="links">
+      <a href="main.py">مشاهدهٔ سورس کد</a>
+      <a href="README.md">راهنمای کامل اجرا</a>
+      <a href="../../tests/test_exercise_01.py">تست‌های واحد</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>
