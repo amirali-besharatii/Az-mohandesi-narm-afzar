@@ -18,7 +18,7 @@ Python 3.10 یا جدیدتر. هیچ کتابخانهٔ جانبی لازم ن�
 از ریشهٔ مخزن:
 
 ```bash
-python exercises/exercise-04-password-tool/main.py
+python src/password_tool.py
 ```
 
 از منوی برنامه، گزینهٔ ۱ برای بررسی رمز و گزینهٔ ۲ برای تولید رمز را انتخاب کنید.
