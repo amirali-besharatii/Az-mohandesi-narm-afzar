@@ -39,6 +39,23 @@
 python exercises/exercise-01-array-processing/main.py
 ```
 
+### تمرین ۲: نمایش بسته‌های شبکه
+
+فهرست رابط‌های شبکه، انتخاب رابط و نمایش فرادادهٔ ۱۰۰ بسته با Python و Scapy.
+
+- [صفحهٔ تمرین ۲](exercises/exercise-02-network-packets/)
+- [سورس کد پایتون](exercises/exercise-02-network-packets/main.py)
+- [راهنمای نصب و اجرا](exercises/exercise-02-network-packets/README.md)
+
+نصب و اجرا از ریشهٔ مخزن:
+
+```bash
+python -m pip install -r exercises/exercise-02-network-packets/requirements.txt
+python exercises/exercise-02-network-packets/main.py
+```
+
+برای دریافت بسته‌ها ممکن است دسترسی مناسب سیستم‌عامل و نصب Npcap (در Windows) یا libpcap (در Linux/macOS) لازم باشد. برنامه فقط فراداده را نمایش می‌دهد و محتوای بسته‌ها را چاپ یا ذخیره نمی‌کند. فقط در شبکه‌هایی اجرا شود که مجوز بررسی آن‌ها وجود دارد.
+
 ## محدوده و ایمنی
 پروژه‌های این مخزن آموزشی هستند. نمونه‌کدهای سامانهٔ حریق در سطح تحلیل، طراحی و شبیه‌سازی با داده‌های ساختگی باقی می‌مانند و فرمانی به تجهیزات واقعی ارسال نمی‌کنند.
 
