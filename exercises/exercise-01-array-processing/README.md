@@ -1,20 +1,20 @@
-# Exercise 1: Array processing
+# تمرین ۱: پردازش آرایه
 
-The program creates an array of 100 random integers (1 to 100), then calculates the average of every three consecutive, overlapping values. The second array contains 98 averages.
+این برنامه آرایه‌ای شامل ۱۰۰ عدد صحیح تصادفی (در بازهٔ ۱ تا ۱۰۰) ایجاد می‌کند. سپس میانگین هر سه عنصر متوالی و هم‌پوشان را محاسبه کرده و در آرایهٔ دوم قرار می‌دهد. در نتیجه آرایهٔ دوم شامل ۹۸ میانگین خواهد بود.
 
-## Requirements
-Python 3.10 or newer. No third-party package is required.
+## پیش‌نیازها
+Python نسخهٔ 3.10 یا جدیدتر. نصب کتابخانهٔ جانبی لازم نیست.
 
-## Run
-From the repository root:
+## نحوهٔ اجرا
+دستور زیر را از مسیر اصلی مخزن اجرا کنید:
 
 ```bash
 python src/array_processing.py
 ```
 
-The program prints the original array, the averages array, and the details of each three-value calculation.
+برنامه آرایهٔ اولیه، آرایهٔ میانگین‌ها و جزئیات محاسبهٔ هر گروه سه‌تایی را نمایش می‌دهد.
 
-## Tests
+## اجرای تست‌ها
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -p 'test_exercise_01.py' -v
 ```
