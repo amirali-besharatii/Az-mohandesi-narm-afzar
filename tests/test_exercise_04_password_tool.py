@@ -3,7 +3,7 @@ import pathlib
 import sys
 import unittest
 
-MODULE_PATH = pathlib.Path(__file__).parents[1] / "exercises" / "exercise-04-password-tool" / "main.py"
+MODULE_PATH = pathlib.Path(__file__).parents[1] / "src" / "password_tool.py"
 SPEC = importlib.util.spec_from_file_location("exercise_04_password_tool", MODULE_PATH)
 password_tool = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = password_tool
