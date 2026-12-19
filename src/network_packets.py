@@ -38,7 +38,7 @@ def _layer(packet: Any, layer_name: str) -> Any | None:
         return packet[cls]
     except ImportError as exc:
         raise RuntimeError(
-            "Scapy نصب نیست. دستور python -m pip install -r requirements.txt را اجرا کنید."
+            "Scapy nasb nist. Dastoor-e python -m pip install -r requirements.txt ra ejra konid."
         ) from exc
 
 
@@ -55,7 +55,7 @@ def packet_to_info(packet: Any, number: int) -> PacketInfo:
     elif arp is not None:
         source, destination = arp.psrc, arp.pdst
     else:
-        source, destination = "نامشخص", "نامشخص"
+        source, destination = "Namashkhas", "Namashkhas"
 
     tcp = _layer(packet, "TCP")
     udp = _layer(packet, "UDP")
@@ -77,11 +77,11 @@ def packet_to_info(packet: Any, number: int) -> PacketInfo:
     elif arp is not None:
         protocol = "ARP"
     elif ip is not None:
-        protocol = f"IP (شماره پروتکل {int(ip.proto)})"
+        protocol = f"IP (Shomare protocol {int(ip.proto)})"
     elif ipv6 is not None:
-        protocol = f"IPv6 (هدر بعدی {int(ipv6.nh)})"
+        protocol = f"IPv6 (Header-e baadi {int(ipv6.nh)})"
     else:
-        protocol = "سایر"
+        protocol = "Sayer"
 
     return PacketInfo(
         number=number,
@@ -100,7 +100,7 @@ def list_interfaces() -> list[str]:
         from scapy.all import get_if_list
     except ImportError as exc:
         raise RuntimeError(
-            "Scapy نصب نیست. ابتدا وابستگی‌های تمرین را نصب کنید."
+            "Scapy نصب نیست. Ebteda vabastegi-haye tamrin ra nasb konid."
         ) from exc
     return list(get_if_list())
 
@@ -108,47 +108,47 @@ def list_interfaces() -> list[str]:
 def choose_interface(interfaces: list[str], input_fn=input, output_fn=print) -> str | None:
     """Ask the user to select one interface by its displayed number."""
     if not interfaces:
-        output_fn("هیچ کارت شبکه‌ای توسط Scapy شناسایی نشد.")
+        output_fn("Hich kart-e shabakei tavasot Scapy shenasaei nashod.")
         return None
 
-    output_fn("\nکارت‌های شبکهٔ شناسایی‌شده:")
+    output_fn("\nKart-haye shabake-ye shenasaei-shode:")
     for index, name in enumerate(interfaces, start=1):
         output_fn(f"{index}. {name}")
 
     while True:
-        answer = input_fn("شمارهٔ کارت شبکه را انتخاب کنید (۰ برای خروج): ").strip()
+        answer = input_fn("Shomare-ye kart-e shabake ra entekhab konid (0 baraye khorooj): ").strip()
         if answer == "0":
             return None
         if answer.isdigit() and 1 <= int(answer) <= len(interfaces):
             return interfaces[int(answer) - 1]
-        output_fn("انتخاب نامعتبر است؛ شمارهٔ یکی از گزینه‌ها را وارد کنید.")
+        output_fn("Entekhab namotabar ast; shomare-ye yeki az gozineha ra vared konid.")
 
 
 def print_packet(info: PacketInfo, output_fn=print) -> None:
     """Print packet metadata only; never print packet payload."""
     ports = ""
     if info.source_port is not None and info.destination_port is not None:
-        ports = f" | پورت مبدأ: {info.source_port} | پورت مقصد: {info.destination_port}"
+        ports = f" | Port-e mabda: {info.source_port} | Port-e maghsad: {info.destination_port}"
     output_fn(
-        f"بستهٔ {info.number:03d} | مبدأ: {info.source} | مقصد: {info.destination}"
-        f" | پروتکل: {info.protocol}{ports} | اندازه: {info.size} بایت"
+        f"Baste-ye {info.number:03d} | Mabda: {info.source} | Maghsad: {info.destination}"
+        f" | Protocol: {info.protocol}{ports} | Andaze: {info.size} byte"
     )
 
 
 def capture_packets(interface: str, count: int = 100) -> None:
     """Capture a fixed number of packets and display their metadata."""
     if count <= 0:
-        raise ValueError("تعداد بسته‌ها باید بیشتر از صفر باشد.")
+        raise ValueError("Tedade basteha bayad bishtar az sefr bashad.")
 
     try:
         from scapy.all import sniff
     except ImportError as exc:
         raise RuntimeError(
-            "Scapy نصب نیست. دستور python -m pip install -r requirements.txt را اجرا کنید."
+            "Scapy nasb nist. Dastoor-e python -m pip install -r requirements.txt ra ejra konid."
         ) from exc
 
-    print(f"در حال مشاهدهٔ {count} بسته روی رابط «{interface}»...")
-    print("فقط فرادادهٔ بسته‌ها نمایش داده می‌شود؛ محتوای آن‌ها خوانده یا ذخیره نمی‌شود.")
+    print(f"Dar hale namayesh-e {count} baste rooye rabete '{interface}'...")
+    print("Faghat metadata-ye basteha namayesh dade mishavad; mohtavaye anha khande ya zakhire nemishavad.")
     packet_number = 0
 
     def display(packet: Any) -> None:
@@ -157,29 +157,29 @@ def capture_packets(interface: str, count: int = 100) -> None:
         print_packet(packet_to_info(packet, packet_number))
 
     sniff(iface=interface, count=count, prn=display, store=False)
-    print(f"\nدریافت و نمایش {packet_number} بسته به پایان رسید.")
+    print(f"\nDaryaft va namayesh-e {packet_number} baste be payan resid.")
 
 
 def main() -> int:
-    print("=== نمایش بسته‌های شبکه | تمرین ۲ ===")
-    print("این ابزار را فقط روی سیستم یا شبکه‌ای اجرا کنید که مجوز بررسی آن را دارید.")
+    print("=== Namayesh-e bastehaye shabake | Tamrin 2 ===")
+    print("In abzar ra faghat rooye system ya shabakei ejra konid ke mojavez-e barrasi-ye an ra darid.")
     try:
         interfaces = list_interfaces()
         selected = choose_interface(interfaces)
         if selected is None:
-            print("برنامه پایان یافت.")
+            print("Barname payan yaft.")
             return 0
         capture_packets(selected, 100)
     except (RuntimeError, OSError, PermissionError) as exc:
-        print(f"خطا: {exc}", file=sys.stderr)
+        print(f"Khata: {exc}", file=sys.stderr)
         print(
-            "برای مشاهدهٔ بسته‌ها ممکن است اجرای ترمینال با دسترسی مناسب سیستم‌عامل "
-            "و نصب Npcap (در Windows) یا libpcap (در Linux/macOS) لازم باشد.",
+            "Baraye namayesh-e basteha momken ast ejraye terminal ba dastresi-ye monaseb-e system عامل "
+            "va nasb-e Npcap (dar Windows) ya libpcap (dar Linux/macOS) lazem bashad.",
             file=sys.stderr,
         )
         return 1
     except KeyboardInterrupt:
-        print("\nدریافت بسته‌ها توسط کاربر متوقف شد.")
+        print("\nDaryaft-e basteha tavasot-e karbar motevaghef shod.")
         return 130
     return 0
 
