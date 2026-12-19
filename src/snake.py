@@ -11,6 +11,7 @@ from typing import Iterable
 WIDTH = 24
 HEIGHT = 14
 TICK_SECONDS = 0.16
+FOOD_COUNT = 3
 DIRECTIONS = {
     "w": (0, -1), "up": (0, -1),
     "s": (0, 1), "down": (0, 1),
@@ -25,22 +26,40 @@ def initial_snake(width: int = WIDTH, height: int = HEIGHT) -> list[tuple[int, i
     return [(x, y), (x - 1, y), (x - 2, y)]
 
 
-def place_food(snake: Iterable[tuple[int, int]], width: int = WIDTH,
-               height: int = HEIGHT, rng=random) -> tuple[int, int] | None:
-    occupied = set(snake)
+def place_food_items(snake: Iterable[tuple[int, int]], count: int = FOOD_COUNT,
+                     width: int = WIDTH, height: int = HEIGHT,
+                     rng=random, existing: Iterable[tuple[int, int]] = ()) -> set[tuple[int, int]]:
+    """Place several food items on distinct, unoccupied random cells."""
+    occupied = set(snake) | set(existing)
     free = [(x, y) for y in range(height) for x in range(width)
             if (x, y) not in occupied]
-    return rng.choice(free) if free else None
+    return set(rng.sample(free, k=min(count, len(free))))
+
+
+def place_food(snake: Iterable[tuple[int, int]], width: int = WIDTH,
+               height: int = HEIGHT, rng=random) -> tuple[int, int] | None:
+    """Return one random free cell (kept as a small helper for callers)."""
+    items = place_food_items(snake, 1, width, height, rng)
+    return next(iter(items), None)
+
+
+def _food_set(food) -> set[tuple[int, int]]:
+    """Accept one coordinate or a collection of food coordinates."""
+    if food is None:
+        return set()
+    if isinstance(food, tuple) and len(food) == 2 and all(isinstance(v, int) for v in food):
+        return {food}
+    return set(food)
 
 
 def advance_snake(snake: list[tuple[int, int]], direction: tuple[int, int],
-                  food: tuple[int, int] | None, width: int = WIDTH,
+                  food, width: int = WIDTH,
                   height: int = HEIGHT) -> tuple[list[tuple[int, int]], bool, bool]:
     """Move once; return (new_snake, ate_food, collision)."""
     head_x, head_y = snake[0]
     dx, dy = direction
     new_head = (head_x + dx, head_y + dy)
-    ate = new_head == food
+    ate = new_head in _food_set(food)
     body_to_check = snake if ate else snake[:-1]
     collision = (
         new_head[0] < 0 or new_head[0] >= width
@@ -59,11 +78,10 @@ def opposite(first: tuple[int, int], second: tuple[int, int]) -> bool:
     return first[0] == -second[0] and first[1] == -second[1]
 
 
-def render(snake: list[tuple[int, int]], food: tuple[int, int] | None,
-           score: int, width: int = WIDTH, height: int = HEIGHT) -> str:
+def render(snake: list[tuple[int, int]], food, score: int,
+           width: int = WIDTH, height: int = HEIGHT) -> str:
     cells = [[" " for _ in range(width)] for _ in range(height)]
-    if food is not None:
-        fx, fy = food
+    for fx, fy in _food_set(food):
         cells[fy][fx] = "*"
     for index, (x, y) in enumerate(snake):
         cells[y][x] = "@" if index == 0 else "o"
@@ -71,7 +89,7 @@ def render(snake: list[tuple[int, int]], food: tuple[int, int] | None,
     rows = [border]
     rows.extend("|" + "".join(row) + "|" for row in cells)
     rows.append(border)
-    rows.append(f"Score: {score}   Controls: W/A/S/D or arrow keys   Q: quit")
+    rows.append(f"Score: {score}   Controls: W/A/S/D or arrow keys   R: restart   Q: quit")
     return "\n".join(rows)
 
 
@@ -115,9 +133,8 @@ def read_key() -> str | None:
     key = sys.stdin.read(1)
     if key != "\x1b":
         return key.lower()
-    # Arrow keys arrive as an ANSI escape sequence.
     if select.select([sys.stdin], [], [], 0.01)[0]:
-        sys.stdin.read(1)  # '['
+        sys.stdin.read(1)
         if select.select([sys.stdin], [], [], 0.01)[0]:
             code = sys.stdin.read(1)
             return {"A": "up", "B": "down", "D": "left", "C": "right"}.get(code)
@@ -127,21 +144,21 @@ def read_key() -> str | None:
 def play() -> None:
     snake = initial_snake()
     direction = (1, 0)
-    food = place_food(snake)
+    foods = place_food_items(snake)
     score = 0
     tick = TICK_SECONDS
-    print("\033[?25l", end="")  # hide cursor
+    print("\033[?25l", end="")
     try:
         with keyboard_mode():
             while True:
-                print("\033[H\033[2J" + render(snake, food, score), flush=True)
+                print("\033[H\033[2J" + render(snake, foods, score), flush=True)
                 key = read_key()
                 if key == "q":
                     break
                 if key == "r":
                     snake = initial_snake()
                     direction = (1, 0)
-                    food = place_food(snake)
+                    foods = place_food_items(snake)
                     score = 0
                     tick = TICK_SECONDS
                     continue
@@ -149,7 +166,7 @@ def play() -> None:
                 if candidate and not opposite(candidate, direction):
                     direction = candidate
 
-                snake, ate, hit = advance_snake(snake, direction, food)
+                snake, ate, hit = advance_snake(snake, direction, foods)
                 if hit:
                     print("\nGame over! Final score:", score)
                     print("Press R to restart or Q to quit.")
@@ -160,7 +177,7 @@ def play() -> None:
                         if key == "r":
                             snake = initial_snake()
                             direction = (1, 0)
-                            food = place_food(snake)
+                            foods = place_food_items(snake)
                             score = 0
                             tick = TICK_SECONDS
                             break
@@ -168,14 +185,15 @@ def play() -> None:
                     continue
                 if ate:
                     score += 10
-                    food = place_food(snake)
+                    foods.discard(snake[0])
+                    foods.update(place_food_items(snake, FOOD_COUNT - len(foods), existing=foods))
                     tick = max(0.07, TICK_SECONDS - (score // 50) * 0.01)
-                    if food is None:
+                    if not foods:
                         print("\nYou win! Final score:", score)
                         return
                 time.sleep(tick)
     finally:
-        print("\033[?25h", end="\n", flush=True)  # show cursor again
+        print("\033[?25h", end="\n", flush=True)
 
 
 def main() -> None:
