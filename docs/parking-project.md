@@ -38,7 +38,7 @@ python src/parking.py
 اجرای تست‌ها:
 
 ```bash
-PYTHONPATH=src python -m unittest tests.test_parking -v
+PYTHONPATH=src python -m unittest discover -s tests -p 'test_parking.py' -v
 ```
 
 ## نسخهٔ مرورگری
