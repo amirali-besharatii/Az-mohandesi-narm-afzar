@@ -1,31 +1,31 @@
-# Exercise 6: Parking fee calculator
+# تمرین ۶: محاسبهٔ هزینهٔ پارکینگ
 
-## What it does
-This is a terminal-based parking manager. Its menu lets the user register a vehicle's entry, register its exit, list vehicles currently parked, or exit the program.
+## عملکرد برنامه
+این برنامه یک سامانهٔ مدیریت پارکینگ در محیط ترمینال است. منوی برنامه به کاربر امکان می‌دهد ورود خودرو را ثبت کند، خروج خودرو را ثبت کند، فهرست خودروهای حاضر در پارکینگ را ببیند یا از برنامه خارج شود.
 
-Each entry records the license plate and full entry date/time. At exit, the user enters the plate and full exit date/time; the program calculates the duration and prints the fee.
+هنگام ورود، شمارهٔ پلاک و تاریخ و ساعت کامل ورود ثبت می‌شود. هنگام خروج، کاربر شمارهٔ پلاک و تاریخ و ساعت خروج را وارد می‌کند؛ سپس مدت توقف محاسبه شده و مبلغ قابل پرداخت نمایش داده می‌شود.
 
-## Fee rules
-- Entry fee: 20,000 toman.
-- Each complete hour: 10,000 toman.
-- If the stay is longer than 8 hours, 20% is deducted from the total (entry fee plus hourly charges).
-- Exactly 8 hours does not qualify for the discount.
-- Partial hours are currently not billed as a complete hour; the assignment does not specify how partial hours should be rounded.
+## قوانین محاسبهٔ هزینه
+- مبلغ ورودی: ۲۰٬۰۰۰ تومان.
+- هزینهٔ هر ساعت کامل توقف: ۱۰٬۰۰۰ تومان.
+- اگر مدت توقف بیشتر از ۸ ساعت باشد، ۲۰ درصد تخفیف از کل مبلغ (هزینهٔ ورودی به‌علاوهٔ هزینهٔ ساعت‌ها) کم می‌شود.
+- توقف دقیقاً ۸ ساعته مشمول تخفیف نمی‌شود.
+- در نسخهٔ فعلی، دقیقه‌های اضافه بر ساعت کامل به‌عنوان یک ساعت کامل محاسبه نمی‌شوند؛ دستور استاد روش گرد کردن ساعت ناقص را مشخص نکرده است.
 
-Date/time format: `YYYY-MM-DD HH:MM`, for example `2026-12-19 09:30`.
+قالب واردکردن تاریخ و ساعت: `YYYY-MM-DD HH:MM`؛ برای نمونه: `2026-12-19 09:30`.
 
-## Requirements and run
-Python 3.10 or newer; no third-party package is required.
+## پیش‌نیازها و نحوهٔ اجرا
+Python نسخهٔ 3.10 یا جدیدتر؛ نصب کتابخانهٔ جانبی لازم نیست.
 
-From the repository root:
+دستور زیر را از مسیر اصلی مخزن اجرا کنید:
 
 ```bash
 python src/parking.py
 ```
 
-## Tests
+## اجرای تست‌ها
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -p 'test_parking.py' -v
 ```
 
-Records are kept in memory while the program runs; no database or permanent storage is required by the supplied assignment.
+اطلاعات خودروها تا زمانی که برنامه در حال اجراست در حافظه نگهداری می‌شوند. طبق متن تمرین، استفاده از پایگاه داده یا ذخیره‌سازی دائمی الزامی نیست.
