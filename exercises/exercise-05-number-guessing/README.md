@@ -1,28 +1,28 @@
-# Exercise 5: Number guessing game
+# تمرین ۵: بازی حدس اعداد
 
-## Difficulty settings
+## سطح‌های دشواری
 
-| Level | Number range | Guess chances |
+| سطح | بازهٔ عدد تصادفی | تعداد فرصت حدس |
 |---|---:|---:|
-| Easy | 1 to 20 | 7 |
-| Medium | 1 to 50 | 6 |
-| Hard | 1 to 100 | 5 |
+| آسان (Easy) | ۱ تا ۲۰ | ۷ |
+| متوسط (Medium) | ۱ تا ۵۰ | ۶ |
+| سخت (Hard) | ۱ تا ۱۰۰ | ۵ |
 
-After each incorrect guess, the game tells the player whether the hidden number is higher or lower and displays the remaining chances. It ends on a correct guess or when all chances are used, reveals the number after a loss, and offers a new round.
+پس از هر حدس اشتباه، برنامه اعلام می‌کند عدد مخفی بزرگ‌تر است یا کوچک‌تر و تعداد فرصت‌های باقی‌مانده را نمایش می‌دهد. بازی با حدس صحیح یا تمام‌شدن فرصت‌ها پایان می‌یابد. در صورت باخت، عدد صحیح نمایش داده می‌شود و امکان شروع دور جدید وجود دارد.
 
-## Requirements
-Python 3.10 or newer. No third-party package is required.
+## پیش‌نیازها
+Python نسخهٔ 3.10 یا جدیدتر. نصب کتابخانهٔ جانبی لازم نیست.
 
-## Run
-From the repository root:
+## نحوهٔ اجرا
+دستور زیر را از مسیر اصلی مخزن اجرا کنید:
 
 ```bash
 python src/number_guessing.py
 ```
 
-Choose a difficulty, enter guesses within the displayed range, and answer y/n to play again.
+ابتدا سطح دشواری را انتخاب کنید و سپس عددهای حدس خود را در بازهٔ نمایش‌داده‌شده وارد کنید. در پایان هر دور، با واردکردن y بازی را دوباره شروع کنید یا با واردکردن n از برنامه خارج شوید.
 
-## Tests
+## اجرای تست‌ها
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -p 'test_exercise_05_number_guessing.py' -v
 ```
