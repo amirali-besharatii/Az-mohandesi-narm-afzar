@@ -95,7 +95,7 @@
   const number = value => new Intl.NumberFormat("fa-IR").format(value);
   const money = value => number(value) + " تومان";
   const parseDateTime = value => {
-    if (!/^\\d{4}-\\d{2}-\\d{2}T([01]\\d|2[0-3]):[0-5]\\d$/.test(value)) {
+    if (!/^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d$/.test(value)) {
       throw new Error("تاریخ و ساعت را معتبر وارد کنید.");
     }
     const parsed = new Date(value);
@@ -150,7 +150,7 @@
     const matches = records.filter(record => record.active && record.plate === plate);
     if (matches.length !== 1) return showMessage("exit-message", matches.length ? "چند رکورد مشابه وجود دارد؛ مشخصات ورود را دقیق‌تر کنید." : "رکورد فعال متناظر پیدا نشد.", true);
     let minutes;
-    try { minutes = duration(entry, exit); } catch (error) { return showMessage("exit-message", error.message, true); }
+    try { minutes = duration(matches[0].entry, exit); } catch (error) { return showMessage("exit-message", error.message, true); }
     const hours = Math.floor(minutes / 60);
     const subtotal = ENTRY_FEE + hours * HOURLY_FEE;
     const discount = minutes > 480 ? Math.round(subtotal * .20) : 0;
