@@ -1,32 +1,32 @@
-# Software Engineering Laboratory — Exercises
+# تمرین‌های آزمایشگاه مهندسی نرم‌افزار
 
-This repository contains the six programming exercises. All six programs are implemented to run in a terminal, as required by the assignment. Python 3.10+ is used; only the network-packet exercise needs Scapy.
+این مخزن شامل شش تمرین برنامه‌نویسی آزمایشگاه است. مطابق دستور استاد، هر شش برنامه از طریق ترمینال اجرا می‌شوند. زبان استفاده‌شده Python نسخهٔ 3.10 یا جدیدتر است؛ فقط تمرین نمایش بسته‌های شبکه به کتابخانهٔ Scapy نیاز دارد.
 
-## Exercises
+## فهرست تمرین‌ها
 
-| # | Exercise | Source code | Run command | README |
+| شماره | عنوان تمرین | فایل سورس | دستور اجرا | راهنمای تمرین |
 |---|---|---|---|---|
-| 1 | Array processing | [src/array_processing.py](src/array_processing.py) | `python src/array_processing.py` | [README](exercises/exercise-01-array-processing/README.md) |
-| 2 | Network packet display | [src/network_packets.py](src/network_packets.py) | `python src/network_packets.py` | [README](exercises/exercise-02-network-packets/README.md) |
-| 3 | Terminal Snake | [src/snake.py](src/snake.py) | `python src/snake.py` | [README](exercises/exercise-03-snake-terminal/README.md) |
-| 4 | Password checker/generator | [src/password_tool.py](src/password_tool.py) | `python src/password_tool.py` | [README](exercises/exercise-04-password-tool/README.md) |
-| 5 | Number guessing game | [src/number_guessing.py](src/number_guessing.py) | `python src/number_guessing.py` | [README](exercises/exercise-05-number-guessing/README.md) |
-| 6 | Parking fee calculator | [src/parking.py](src/parking.py) | `python src/parking.py` | [README](exercises/exercise-06-parking/README.md) |
+| ۱ | پردازش آرایه | [src/array_processing.py](src/array_processing.py) | `python src/array_processing.py` | [راهنما](exercises/exercise-01-array-processing/README.md) |
+| ۲ | نمایش بسته‌های شبکه | [src/network_packets.py](src/network_packets.py) | `python src/network_packets.py` | [راهنما](exercises/exercise-02-network-packets/README.md) |
+| ۳ | بازی مار در ترمینال | [src/snake.py](src/snake.py) | `python src/snake.py` | [راهنما](exercises/exercise-03-snake-terminal/README.md) |
+| ۴ | بررسی و تولید رمز عبور | [src/password_tool.py](src/password_tool.py) | `python src/password_tool.py` | [راهنما](exercises/exercise-04-password-tool/README.md) |
+| ۵ | بازی حدس اعداد | [src/number_guessing.py](src/number_guessing.py) | `python src/number_guessing.py` | [راهنما](exercises/exercise-05-number-guessing/README.md) |
+| ۶ | محاسبهٔ هزینهٔ پارکینگ | [src/parking.py](src/parking.py) | `python src/parking.py` | [راهنما](exercises/exercise-06-parking/README.md) |
 
-## Install the network exercise dependency
+## نصب وابستگی تمرین شبکه
 
-From the repository root:
+دستور زیر را از مسیر اصلی مخزن اجرا کنید:
 
 ```bash
 python -m pip install -r src/requirements.txt
 ```
 
-Packet capture may require Npcap on Windows, libpcap on Linux/macOS, and appropriate operating-system permissions. Use the packet viewer only on systems and networks you are authorized to inspect.
+برای دریافت بسته‌های شبکه ممکن است در ویندوز به Npcap و در لینوکس یا macOS به libpcap و مجوزهای مناسب سیستم‌عامل نیاز داشته باشید. این برنامه را فقط روی سیستم‌ها و شبکه‌هایی اجرا کنید که اجازهٔ بررسی آن‌ها را دارید.
 
-## Run all automated tests
+## اجرای تمام تست‌های خودکار
 
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-The parking program currently rounds down to complete hours for hourly charges; the teacher's instructions do not define how to round a partial hour. All program records are kept in memory during the run.
+در برنامهٔ پارکینگ، هزینهٔ ساعت‌های ناقص در حال حاضر محاسبه نمی‌شود و فقط ساعت‌های کامل در نظر گرفته می‌شوند؛ دستور استاد روش محاسبهٔ ساعت ناقص را مشخص نکرده است. اطلاعات خودروها نیز تا زمان بسته‌شدن برنامه در حافظه نگهداری می‌شوند.
