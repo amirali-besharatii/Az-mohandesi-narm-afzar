@@ -1,6 +1,13 @@
 import unittest
 
-from parking import ENTRY_FEE, HOURLY_FEE, ParkingLot, calculate_duration, parse_datetime
+from parking import (
+    ENTRY_FEE,
+    HOURLY_FEE,
+    ParkingLot,
+    calculate_billable_hours,
+    calculate_duration,
+    parse_datetime,
+)
 
 
 class ParkingDateTimeTests(unittest.TestCase):
@@ -19,6 +26,19 @@ class ParkingDateTimeTests(unittest.TestCase):
     def test_exit_must_be_after_entry(self):
         with self.assertRaises(ValueError):
             calculate_duration("2026-12-19 10:00", "2026-12-19 10:00")
+
+    def test_partial_hour_rounds_up(self):
+        self.assertEqual(calculate_billable_hours(1), 1)
+        self.assertEqual(calculate_billable_hours(60), 1)
+        self.assertEqual(calculate_billable_hours(61), 2)
+        self.assertEqual(calculate_billable_hours(119), 2)
+        self.assertEqual(calculate_billable_hours(120), 2)
+
+    def test_zero_or_negative_duration_is_rejected(self):
+        for duration in (0, -1):
+            with self.subTest(duration=duration):
+                with self.assertRaises(ValueError):
+                    calculate_billable_hours(duration)
 
 
 class ParkingLotTests(unittest.TestCase):
@@ -42,18 +62,20 @@ class ParkingLotTests(unittest.TestCase):
     def test_one_hour_fee(self):
         self.lot.register_entry("ABC-123", "2026-12-19 12:00")
         result = self.lot.register_exit("ABC-123", "2026-12-19 13:00")
+        self.assertEqual(result["billable_hours"], 1)
         self.assertEqual(result["amount"], ENTRY_FEE + HOURLY_FEE)
         self.assertEqual(result["discount"], 0)
 
-    def test_incomplete_hour_is_not_charged(self):
+    def test_incomplete_hour_is_rounded_up(self):
         self.lot.register_entry("ABC-123", "2026-12-19 12:00")
-        result = self.lot.register_exit("ABC-123", "2026-12-19 13:59")
-        self.assertEqual(result["full_hours"], 1)
-        self.assertEqual(result["amount"], ENTRY_FEE + HOURLY_FEE)
+        result = self.lot.register_exit("ABC-123", "2026-12-19 13:01")
+        self.assertEqual(result["billable_hours"], 2)
+        self.assertEqual(result["amount"], ENTRY_FEE + 2 * HOURLY_FEE)
 
     def test_exactly_eight_hours_has_no_discount(self):
         self.lot.register_entry("ABC-123", "2026-12-19 08:00")
         result = self.lot.register_exit("ABC-123", "2026-12-19 16:00")
+        self.assertEqual(result["billable_hours"], 8)
         self.assertEqual(result["subtotal"], 100_000)
         self.assertEqual(result["discount"], 0)
         self.assertEqual(result["amount"], 100_000)
@@ -61,9 +83,10 @@ class ParkingLotTests(unittest.TestCase):
     def test_more_than_eight_hours_gets_twenty_percent_discount(self):
         self.lot.register_entry("ABC-123", "2026-12-19 08:00")
         result = self.lot.register_exit("ABC-123", "2026-12-19 16:01")
-        self.assertEqual(result["subtotal"], 100_000)
-        self.assertEqual(result["discount"], 20_000)
-        self.assertEqual(result["amount"], 80_000)
+        self.assertEqual(result["billable_hours"], 9)
+        self.assertEqual(result["subtotal"], 110_000)
+        self.assertEqual(result["discount"], 22_000)
+        self.assertEqual(result["amount"], 88_000)
 
     def test_exit_closes_only_matching_plate(self):
         self.lot.register_entry("ABC-123", "2026-12-19 08:00")
