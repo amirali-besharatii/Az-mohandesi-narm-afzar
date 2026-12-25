@@ -15,7 +15,10 @@ def parse_datetime(value: str) -> datetime:
     try:
         parsed = datetime.strptime(value.strip(), DATETIME_FORMAT)
     except (ValueError, AttributeError) as exc:
-        raise ValueError("Tarikh va saat bayad be shekl-e YYYY-MM-DD HH:MM bashad; mesal: 2026-12-19 09:30") from exc
+        raise ValueError(
+            "Tarikh va saat bayad be shekl-e YYYY-MM-DD HH:MM bashad; "
+            "mesal: 2026-12-19 09:30"
+        ) from exc
     if parsed.strftime(DATETIME_FORMAT) != value.strip():
         raise ValueError("Ghaleb-e tarikh ya saat motabar nist.")
     return parsed
@@ -29,6 +32,13 @@ def calculate_duration(entry_datetime: str, exit_datetime: str) -> int:
     if duration <= 0:
         raise ValueError("Zaman-e khorooj bayad ba'd az zaman-e vorood bashad.")
     return duration
+
+
+def calculate_billable_hours(duration_minutes: int) -> int:
+    """Round any started hour up to a full billable hour."""
+    if duration_minutes <= 0:
+        raise ValueError("Moddat-e tavaqof bayad bishtar az sefr bashad.")
+    return (duration_minutes + 59) // 60
 
 
 @dataclass
@@ -81,17 +91,27 @@ class ParkingLot:
         if not matches:
             raise ValueError("Khodro-ye faali ba in shomare pelak peyda nashod.")
         if len(matches) > 1:
-            raise ValueError("Baraye in pelak chand record-e faal vojood darad; khorooj ghabele sabt nist.")
+            raise ValueError(
+                "Baraye in pelak chand record-e faal vojood darad; "
+                "khorooj ghabele sabt nist."
+            )
         return matches[0]
 
     def register_exit(self, plate_number: str, exit_datetime: str) -> dict[str, int | str]:
         record = self.find_active(plate_number)
         parsed_exit = parse_datetime(exit_datetime)
-        duration = calculate_duration(record.entry_datetime, parsed_exit.strftime(DATETIME_FORMAT))
-        full_hours = duration // 60
-        subtotal = ENTRY_FEE + full_hours * HOURLY_FEE
-        # The discount applies only when the stay is strictly longer than 8 hours.
-        discount = round(subtotal * LONG_STAY_DISCOUNT) if duration > LONG_STAY_MINUTES else 0
+        duration = calculate_duration(
+            record.entry_datetime, parsed_exit.strftime(DATETIME_FORMAT)
+        )
+        billable_hours = calculate_billable_hours(duration)
+        subtotal = ENTRY_FEE + billable_hours * HOURLY_FEE
+
+        # Discount eligibility uses actual elapsed time, not rounded billable hours.
+        discount = (
+            round(subtotal * LONG_STAY_DISCOUNT)
+            if duration > LONG_STAY_MINUTES
+            else 0
+        )
         total = subtotal - discount
 
         record.active = False
@@ -105,7 +125,7 @@ class ParkingLot:
             "entry_datetime": record.entry_datetime,
             "exit_datetime": record.exit_datetime,
             "duration_minutes": duration,
-            "full_hours": full_hours,
+            "billable_hours": billable_hours,
             "subtotal": subtotal,
             "discount": discount,
             "amount": total,
@@ -121,7 +141,10 @@ def run_cli() -> None:
     print("Samane-ye modiriyat-e parking")
     print("Ghaleb-e tarikh va saat: YYYY-MM-DD HH:MM")
     while True:
-        print("\n1) Sabt-e vorood-e khodro  2) Sabt-e khorooj-e khodro  3) Khodro-haye hazer  4) Khorooj")
+        print(
+            "\n1) Sabt-e vorood-e khodro  2) Sabt-e khorooj-e khodro  "
+            "3) Khodro-haye hazer  4) Khorooj"
+        )
         choice = input("Entekhab: ").strip()
         try:
             if choice == "1":
@@ -134,6 +157,7 @@ def run_cli() -> None:
                 exit_ = input("Tarikh va saat-e khorooj (YYYY-MM-DD HH:MM): ")
                 receipt = lot.register_exit(plate, exit_)
                 print(f"Moddat-e tavaqof: {receipt['duration_minutes']} daghighe")
+                print(f"Saat-e ghabele pardakht: {receipt['billable_hours']}")
                 print(f"Mablagh ghabl az takhfif: {_money(int(receipt['subtotal']))}")
                 print(f"Takhfif: {_money(int(receipt['discount']))}")
                 print(f"Mablagh-e ghabel-e pardakht: {_money(int(receipt['amount']))}")
